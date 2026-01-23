@@ -1,0 +1,40 @@
+@import "_base.css";
+
+/**
+ * Henry Light Theme
+ * 基于 Mdmdt 风格的现代化浅色主题
+ */
+
+:root {
+    /* 基础颜色 */
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --primary-color: #007aff;      /* 经典科技蓝 */
+    --border-color: #eaeaea;
+    
+    /* 引用块配色 */
+    --blockquote-bg-color: #f8f9fa;
+    --blockquote-text-color: #666666;
+    
+    /* 代码块配色 */
+    --code-bg-color: #f6f8fa;
+    
+    /* 标记符号颜色 (Mdmdt 风格) */
+    --meta-color: #bbbbbb;
+    
+    /* 表格 */
+    --table-header-bg: #fafafa;
+    --table-row-even-bg: #fbfbfb;
+
+    /* 侧边栏 */
+    --side-bar-bg-color: #fdfdfd;
+    --item-hover-bg-color: #f2f2f2;
+
+    /* 滚动条 (Windows 优化) */
+    --scrollbar-thumb-color: #d1d1d1;
+}
+
+/* 可以在这里针对该主题做一些微调 */
+#write {
+    background-color: var(--bg-color);
+}

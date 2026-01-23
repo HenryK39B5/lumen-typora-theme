@@ -1,0 +1,129 @@
+@import "_base.css";
+
+/**
+ * Henry Dark Theme
+ * 沉浸式现代化深色主题，基于 Mdmdt-Dark 配色优化。
+ */
+
+:root {
+    /* 基础颜色 - 采用深邃的碳灰色，非纯黑，减少对比度过强带来的刺眼感 */
+    --bg-color: #1b1b1f;
+    --text-color: #d1d1d1;
+    --primary-color: #3e69d7;      /* 保持科技蓝一致性 */
+    --border-color: #33363a;
+    --title-color: #efefef;
+    
+    /* 引用块配色 */
+    --blockquote-bg-color: rgba(62, 105, 215, 0.1);
+    --blockquote-text-color: #b0b0b0;
+    
+    /* 代码块配色 */
+    --code-bg-color: #282a32;
+    
+    /* 标记符号颜色 (Mdmdt 风格) */
+    --meta-color: #667c89;
+    
+    /* 表格 */
+    --table-header-bg: #282a32;
+    --table-row-even-bg: #232529;
+
+    /* 侧边栏 */
+    --side-bar-bg-color: #1b1b1f;
+    --item-hover-bg-color: #282a32;
+
+    /* 滚动条 (Windows 优化 - 深色) */
+    --scrollbar-thumb-color: #444a50;
+
+    /* 告诉 Mermaid (Typora 内部渲染引擎) 这是一个深色主题 */
+    --mermaid-theme: dark;
+}
+
+/* ... */
+
+/* Mermaid 图表深色模式适配 (解决甘特图文字看不清问题) */
+/* 暴力覆盖 SVG 内部所有文本元素 */
+svg[id^="mermaid"] text,
+.mermaid text, 
+.mermaid .taskText, 
+.mermaid .taskTextOutsideRight, 
+.mermaid .taskTextOutsideLeft, 
+.mermaid .sectionText, 
+.mermaid .titleText,
+.mermaid .gridText,
+.mermaid .tick text,
+.mermaid .edgeLabel,
+.mermaid .label text,
+.mermaid foreignObject div {
+    fill: #d1d1d1 !important; /* 强制使用浅灰色文字 */
+    color: #d1d1d1 !important;
+    stroke: none !important; /* 防止文字有奇怪的描边 */
+}
+
+/* 坐标轴线条变浅 */
+.mermaid .grid .tick line {
+    stroke: #444 !important;
+}
+
+/* 甘特图任务栏背景 */
+.mermaid .task {
+    fill: var(--primary-color) !important;
+    stroke: none !important;
+    opacity: 0.8;
+}
+
+
+
+/* 代码块背景微调，增加层次感 */
+.md-fences, 
+.md-fences .CodeMirror-wrap, 
+.md-fences .CodeMirror {
+    background-color: #21222c !important; /* 强制背景色 */
+    color: #f8f8f2 !important; /* 强制默认文字颜色 */
+    border: 1px solid #44475a;
+}
+
+/* 选中文字的背景色 (深色模式专用) */
+.CodeMirror-selected, 
+::selection {
+    background-color: rgba(62, 105, 215, 0.4) !important; /* 提高不透明度，确保可见 */
+    color: inherit !important;
+}
+
+/* ==========================================================================
+   Code Syntax Highlighting (One Dark Pro 风格)
+   ========================================================================== */
+
+.cm-s-inner .cm-keyword { color: #c678dd !important; }       /* 关键字 - 紫色 */
+.cm-s-inner .cm-operator { color: #56b6c2 !important; }      /* 操作符 - 青色 */
+.cm-s-inner .cm-variable { color: #e06c75 !important; }      /* 变量 - 红色 */
+.cm-s-inner .cm-variable-2 { color: #abb2bf !important; }    /* 变量2 - 灰白 */
+.cm-s-inner .cm-variable-3 { color: #e5c07b !important; }    /* 变量3 - 黄色 */
+.cm-s-inner .cm-builtin { color: #e5c07b !important; }       /* 内置 - 黄色 */
+.cm-s-inner .cm-atom { color: #d19a66 !important; }          /* 原子 - 橙色 */
+.cm-s-inner .cm-number { color: #d19a66 !important; }        /* 数字 - 橙色 */
+.cm-s-inner .cm-def { color: #61afef !important; }           /* 定义 - 蓝色 */
+.cm-s-inner .cm-string { color: #98c379 !important; }        /* 字符串 - 绿色 */
+.cm-s-inner .cm-string-2 { color: #56b6c2 !important; }      /* 正则 - 青色 */
+.cm-s-inner .cm-comment { color: #7f848e !important; font-style: italic; } /* 注释 - 灰 */
+.cm-s-inner .cm-meta { color: #abb2bf !important; }          /* Meta */
+.cm-s-inner .cm-tag { color: #e06c75 !important; }           /* 标签 - 红色 */
+.cm-s-inner .cm-attribute { color: #d19a66 !important; }     /* 属性 - 橙色 */
+.cm-s-inner .cm-property { color: #61afef !important; }      /* 属性 - 蓝色 */
+.cm-s-inner .cm-qualifier { color: #56b6c2 !important; }     /* 修饰符 - 青色 */
+
+/* 修复深色模式代码框光标不可见问题 (双重保险) */
+.CodeMirror-cursor {
+    border-left: 2px solid #528bff !important; /* 亮蓝色光标，更显眼 */
+    border-right: none !important;
+    width: 0 !important;
+}
+
+/* 针对部分新版 Typora/Webkit 的光标修复 */
+.CodeMirror {
+    caret-color: #528bff !important; /* 原生光标颜色 */
+}
+
+/* 激活行背景高亮 (让当前行稍微亮一点，方便定位) */
+.CodeMirror-activeline-background {
+    background: rgba(255, 255, 255, 0.05) !important;
+}

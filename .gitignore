@@ -1,2 +1,5 @@
 # 忽略参考资料目录
 references/
+
+# 忽略测试样张
+Theme_Test_Kitchen_Sink.md
