@@ -48,6 +48,14 @@
     /* 表格表头：清爽蓝 */
     --table-header-bg: #f0f7ff;
     --table-header-text: #005bb5;
+
+    /* === Apple 风格微质感组件 === */
+    
+    /* 引用块背景：极淡的蓝灰色，像 Notion 的 Callout */
+    --blockquote-bg: #f5f7fa; 
+
+    /* 代码块背景：纯净白 (因为代码块将变成卡片，背景白+边框灰更像 Mac 窗口) */
+    --code-bg-color: #fafafa;
 }
 
 /* 可以在这里针对该主题做一些微调 */

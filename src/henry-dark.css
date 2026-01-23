@@ -52,6 +52,14 @@
     /* 表格表头：深海蓝 */
     --table-header-bg: #212830;
     --table-header-text: #efefef;
+
+    /* === Apple 风格微质感组件 === */
+
+    /* 引用块背景：深色卡片背景 */
+    --blockquote-bg: rgba(255, 255, 255, 0.05);
+
+    /* 代码块背景：加深一点，让交通灯更明显 */
+    --code-bg-color: #1e222a;
 }
 
 /* ... */

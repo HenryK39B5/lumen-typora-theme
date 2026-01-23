@@ -457,41 +457,65 @@ h4 {
     font-weight: 600;
 }
 
-/* 引用块 */
+/* 引用块 (Magazine Style Card) */
 blockquote {
-    border-left: 4px solid var(--primary-color);
-    padding: 16px 24px;
-    color: var(--blockquote-text-color);
-    background-color: var(--blockquote-bg-color);
+    border-left: none !important; /* 移除传统竖线 */
+    background-color: var(--blockquote-bg, #f5f7fa);
+    /* 左侧留出更多空间给大引号 */
+    padding: 18px 24px 18px 54px; 
+    border-radius: 8px; /* 四周圆角 */
+    color: var(--text-color);
     margin: 1.5em 0;
-    border-radius: 0 8px 8px 0;
-    font-style: italic; /* 英文引用斜体，中文楷体本身就适合引用 */
+    font-family: "KaiTi", "Times New Roman", serif;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* 稍微加深一点阴影，更有质感 */
+    overflow: hidden; /* 防止引号溢出 */
 }
 
-/* 代码块 (保持极客风) */
+/* 装饰性大引号 */
+blockquote::before {
+    content: "“";
+    position: absolute;
+    top: -15px; /* 向上微调，让引号悬挂 */
+    left: 12px;
+    font-size: 5rem; /* 巨大 */
+    line-height: 1;
+    font-family: "Times New Roman", serif; /* 必须用衬线体才优雅 */
+    color: var(--primary-color);
+    opacity: 0.15; /* 极淡，不抢视线 */
+    pointer-events: none; /* 防止遮挡文字选区 */
+}
+
+/* 代码块 (Mac Terminal Style) */
 .md-fences {
     margin: 1.5rem 0;
-    padding: 2.4rem 1rem 1rem 1rem;
+    padding-top: 38px !important; /* 顶部留出红绿灯位置 */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
     font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
     font-size: 0.95rem;
     border-radius: 8px;
-    background-color: var(--code-bg-color);
+    background-color: var(--code-bg-color, #fafafa);
     border: 1px solid var(--border-color);
     position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); /* 增加窗口阴影 */
 }
 
-/* 红绿灯 */
+/* 红绿灯按钮 */
 .md-fences::before {
     content: "";
+    display: block;
     position: absolute;
-    top: 12px;
-    left: 12px;
-    width: 12px;
-    height: 12px;
+    top: 14px;
+    left: 14px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background-color: #ff5f56;
     box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
-    opacity: 0.8;
+    z-index: 10;
+    opacity: 1;
 }
 
 /* 行内代码 */
@@ -499,7 +523,7 @@ code {
     font-family: "JetBrains Mono", monospace;
     padding: 2px 6px;
     border-radius: 4px;
-    background-color: var(--inline-code-bg); /* 暖色背景 */
+    background-color: var(--inline-code-bg); 
     color: var(--inline-code-text);
     font-size: 0.9em;
 }
@@ -507,11 +531,11 @@ code {
 /* 列表 - 符号彩色化 */
 ul, ol { 
     padding-left: 2rem; 
-    color: var(--marker-color); /* 让点和数字变色 */
+    color: var(--marker-color); 
 }
 li { 
     margin-bottom: 0.5rem; 
-    color: var(--text-color); /* 确保正文颜色不变 */
+    color: var(--text-color); 
 }
 
 /* 表格 (保持斑马纹) */
@@ -534,7 +558,7 @@ table th {
 }
 table tbody tr:nth-child(even) { background-color: var(--table-row-even-bg, transparent); }
 
-/* 加粗文字 - 色彩增强 (朱砂红/琥珀金) */
+/* 加粗文字 - 色彩增强 */
 strong, b {
     color: var(--strong-color);
     font-weight: 600;
@@ -544,7 +568,7 @@ strong, b {
 .md-meta {
     color: var(--meta-color); 
     font-family: monospace;
-    opacity: 0.5; /* 稍微更淡一点 */
+    opacity: 0.5; 
 }
 
 /* ==========================================================================
