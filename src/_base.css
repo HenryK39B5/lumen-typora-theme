@@ -36,11 +36,30 @@ body {
     */
     font-family: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
     
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    /* 
+       === 智能抗锯齿策略 (Smart Font Smoothing) ===
+       默认 (针对 1080P/低分屏): 使用 'subpixel-antialiased' (即 auto)。
+       这会调用 Windows 的 ClearType 技术，利用红蓝次像素把字渲染得更黑、更实、更锐利。
+       解决 Times New Roman 和 楷体 在低分屏发虚的问题。
+    */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+
     font-weight: 400; 
     color: var(--text-color);
     background: var(--bg-color);
+}
+
+/* 
+   针对高分屏 (High DPI / Retina, 如 2.5K 笔记本) 
+   当屏幕像素比大于 1.25 (即 Windows 缩放 > 125%) 时，
+   切换回 'antialiased'，让字体边缘更平滑细腻，减少锯齿感。
+*/
+@media (-webkit-min-device-pixel-ratio: 1.25), (min-resolution: 120dpi) {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 }
 
 /* ... */
@@ -71,32 +90,196 @@ body {
     background: transparent;
 }
 
-/* --- 侧边栏 (Sidebar) --- */
+/* --- 侧边栏 (Sidebar) - FANCY 现代化改造 --- */
 #typora-sidebar {
     background-color: var(--side-bar-bg-color);
     border-right: 1px solid var(--border-color);
-    font-family: "Segoe UI", "Microsoft YaHei", sans-serif; /* 侧边栏还是用黑体比较清晰 */
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
     font-size: 0.9rem;
+    padding-top: 10px; /* 顶部留白 */
 }
 
+/* 1. 文件树连接线 (Guide Lines) - 类似 VS Code */
+.file-tree-node {
+    border-left: 1px solid transparent; /* 占位 */
+    transition: border-color 0.2s;
+}
+.file-list-item {
+    border-bottom: none !important; /* 去除原本的横线干扰 */
+}
+
+/* 2. 悬停与选中状态 - 圆角卡片风 (Rounded Card) */
+.file-node-content {
+    margin: 2px 8px; /* 左右留出间隙，形成悬浮感 */
+    padding: 6px 8px; /* 增加内边距，更舒适 */
+    border-radius: 6px; /* 圆角核心 */
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+/* 悬停 */
+.file-node-content:hover {
+    background-color: var(--item-hover-bg-color);
+    transform: translateX(2px); /* 微微右移交互 */
+}
 .file-node-content:hover .file-node-icon,
 .file-node-content:hover .file-node-title {
     color: var(--primary-color);
 }
 
-.file-node-content:hover {
-    background-color: var(--item-hover-bg-color);
-}
-
+/* 选中 (Active) */
 .file-tree-node.active > .file-node-content {
     background-color: var(--item-hover-bg-color);
     color: var(--primary-color);
-    border-left: 4px solid var(--primary-color);
+    font-weight: 600;
+    /* 移除旧的左边框，改用左侧小圆点指示器 */
+    border-left: none; 
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05); /* 轻微投影 */
+    position: relative;
 }
 
+/* 选中时的左侧指示点 (Dot Indicator) */
+.file-tree-node.active > .file-node-content::before {
+    content: "";
+    position: absolute;
+    left: -4px; /* 贴在卡片左侧 */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 16px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* 3. 文件夹图标微调 */
+.file-node-icon {
+    margin-right: 6px;
+    opacity: 0.7;
+}
+
+/* 4. 底部工具栏 (大纲/文件切换栏) */
 .info-panel-tab-wrapper {
     background-color: var(--side-bar-bg-color);
+    border-top: 1px solid var(--border-color);
 }
+.info-panel-tab-title {
+    color: var(--text-color);
+    opacity: 0.6;
+    font-size: 0.85rem;
+    padding: 10px;
+}
+.info-panel-tab-title.active {
+    color: var(--primary-color);
+    opacity: 1;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* 5. 大纲列表 (Outline) - Vue 风格 & 分级缩进优化 */
+#outline-content {
+    padding: 10px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.outline-item {
+    margin: 0 !important;
+    padding: 6px 16px !important; 
+    border-radius: 0 !important;
+    border-left: 2px solid transparent !important;
+    transition: none !important;
+    cursor: pointer;
+    color: var(--text-color);
+    opacity: 0.6; /* 未选中项稍微淡一点，突出层次 */
+}
+
+/* --- 分级缩进 (核心优化) --- */
+/* 根据标题级别自动调整内边距，体现树状结构 */
+.outline-h1 { padding-left: 16px !important; font-weight: 700 !important; font-size: 0.95rem !important; opacity: 0.85; }
+.outline-h2 { padding-left: 32px !important; font-size: 0.9rem !important; }
+.outline-h3 { padding-left: 48px !important; font-size: 0.88rem !important; }
+.outline-h4 { padding-left: 64px !important; font-size: 0.85rem !important; }
+.outline-h5, .outline-h6 { padding-left: 80px !important; font-size: 0.85rem !important; }
+
+/* 悬停效果 */
+.outline-item:hover {
+    background-color: var(--item-hover-bg-color) !important;
+    opacity: 1;
+    color: var(--primary-color);
+}
+
+/* 大纲活跃项 (当前阅读位置) */
+.outline-item.outline-item-active {
+    background-color: transparent !important;
+    color: var(--primary-color) !important;
+    font-weight: 600 !important;
+    opacity: 1;
+    /* 激活线紧贴文字边缘，而不是最左侧 */
+    border-left: 2px solid var(--primary-color) !important;
+}
+
+/* 优化字体外观 */
+.outline-label {
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   TOC (文内目录) - 卡片式导航优化
+   ========================================================================== */
+.md-toc {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: var(--table-header-bg); /* 复用表头背景，保持色调统一 */
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* 目录项容器 */
+.md-toc-item {
+    display: block;
+    color: var(--text-color);
+}
+
+/* 目录链接美化 */
+.md-toc-inner {
+    display: inline-block; /* 让整行可点范围更合理 */
+    width: 100%;
+    color: inherit;
+    text-decoration: none !important; /* 移除下划线 */
+    background: none !important;      /* 移除正文链接的动态背景 */
+    border-radius: 4px;
+    padding: 4px 8px;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0.8;
+}
+
+/* 悬停交互：背景高亮 + 右移 */
+.md-toc-inner:hover {
+    color: var(--primary-color);
+    background-color: var(--item-hover-bg-color) !important;
+    opacity: 1;
+    transform: translateX(4px); /* 增加一点点动感 */
+}
+
+/* 层级缩进 (阶梯排版) */
+.md-toc-h1 .md-toc-inner { font-weight: 600; margin-left: 0; opacity: 1; font-size: 1.1em; }
+.md-toc-h2 .md-toc-inner { margin-left: 1.2rem; }
+.md-toc-h3 .md-toc-inner { margin-left: 2.4rem; font-size: 0.95em; }
+.md-toc-h4 .md-toc-inner { margin-left: 3.6rem; font-size: 0.9em; }
+.md-toc-h5 .md-toc-inner { margin-left: 4.8rem; font-size: 0.9em; }
+.md-toc-h6 .md-toc-inner { margin-left: 6.0rem; font-size: 0.9em; }
+
+/* 目录为空时的提示 */
+.md-toc:empty::before {
+    content: "Contents";
+    color: var(--meta-color);
+    font-style: italic;
+    display: block;
+    text-align: center;
+}
+
 
 /* ==========================================================================
    4. FANCY 元素 (让主题变得高级的关键)
@@ -181,7 +364,7 @@ hr::after {
    5. 常规排版 (配合楷体优化)
    ========================================================================== */
 
-/* 标题 */
+/* 标题样式统一化 */
 h1, h2, h3, h4, h5, h6 {
     font-weight: 600; /* 楷体的 bold 比较温润 */
     margin-top: 1.8em;
@@ -190,8 +373,89 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--title-color, var(--text-color));
 }
 
+/* 核心优化：隐藏标题内的 ** 或 _ 等符号 (使用 Opacity 避免编辑时消失) */
+h1 .md-meta, h2 .md-meta, h3 .md-meta, h4 .md-meta, h5 .md-meta, h6 .md-meta {
+    color: transparent !important; /* 仅仅是变透明，仍然占据位置(或者设为 absolute 移出去) */
+    font-size: 0 !important;       /* 缩小至无 */
+}
+
+/* 即使在标题里写了 **加粗**，也强制回归标题默认样式 */
+h1 strong, h2 strong, h3 strong, h4 strong, h5 strong, h6 strong,
+h1 b, h2 b, h3 b, h4 b, h5 b, h6 b {
+    color: inherit !important;
+    font-weight: inherit !important;
+}
+
+/* 修复大纲列表内的加粗颜色 (防止侧边栏变红/黄) */
+.outline-item strong, 
+.outline-item b {
+    color: inherit !important;
+    font-weight: inherit !important;
+}
+
 h1 { font-size: 2.2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3rem; }
-h2 { font-size: 1.8rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 0.2rem; } /* h2 改为虚线，更有层次 */
+
+/* ==========================================================================
+   标题层级区分优化 (Modern Fancy Edition)
+   ========================================================================== */
+
+/* H2: 现代化大章节 - 渐变光条风格 */
+h2 { 
+    font-size: 1.8rem; 
+    padding-bottom: 0.4rem; 
+    margin-top: 2.4em; 
+    border-bottom: none; /* 去除传统边框 */
+    border-left: none;
+    padding-left: 0;
+    position: relative;
+    letter-spacing: 0.02em; /* 增加呼吸感 */
+}
+
+/* H2 底部的渐变光条 (从左向右渐隐) */
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, transparent 100%);
+    opacity: 0.6;
+    border-radius: 2px;
+}
+
+/* H3: 现代化小节 - 极客风双斜杠前缀 */
+h3 { 
+    font-size: 1.45rem; 
+    margin-top: 1.8em;
+    padding-left: 0;
+    display: flex; /* 让图标和文字对齐 */
+    align-items: center;
+}
+
+/* H3 前缀: // 双斜杠 (带有半透明背景) */
+h3::before {
+    content: "//";
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    color: var(--primary-color);
+    background-color: rgba(0, 122, 255, 0.1); /* 使用半透明主题蓝，更通透 */
+    padding: 2px 8px;
+    margin-right: 12px;
+    border-radius: 6px;
+    font-size: 0.6em;
+    letter-spacing: -1px;
+    vertical-align: middle;
+}
+
+/* H4: 更小的标题 */
+h4 {
+    font-size: 1.2rem;
+    margin-top: 1.4em;
+    color: var(--text-color);
+    opacity: 0.9;
+    font-weight: 600;
+}
 
 /* 引用块 */
 blockquote {
@@ -235,14 +499,20 @@ code {
     font-family: "JetBrains Mono", monospace;
     padding: 2px 6px;
     border-radius: 4px;
-    background-color: var(--code-bg-color);
-    color: var(--primary-color);
+    background-color: var(--inline-code-bg); /* 暖色背景 */
+    color: var(--inline-code-text);
     font-size: 0.9em;
 }
 
-/* 列表 */
-ul, ol { padding-left: 2rem; }
-li { margin-bottom: 0.5rem; }
+/* 列表 - 符号彩色化 */
+ul, ol { 
+    padding-left: 2rem; 
+    color: var(--marker-color); /* 让点和数字变色 */
+}
+li { 
+    margin-bottom: 0.5rem; 
+    color: var(--text-color); /* 确保正文颜色不变 */
+}
 
 /* 表格 (保持斑马纹) */
 table {
@@ -257,8 +527,18 @@ table th, table td {
     border: 1px solid var(--border-color);
     padding: 10px 16px;
 }
-table th { background-color: var(--table-header-bg); font-weight: 600; }
+table th { 
+    background-color: var(--table-header-bg); 
+    color: var(--table-header-text); 
+    font-weight: 600; 
+}
 table tbody tr:nth-child(even) { background-color: var(--table-row-even-bg, transparent); }
+
+/* 加粗文字 - 色彩增强 (朱砂红/琥珀金) */
+strong, b {
+    color: var(--strong-color);
+    font-weight: 600;
+}
 
 /* Markdown 标记符号变淡 */
 .md-meta {

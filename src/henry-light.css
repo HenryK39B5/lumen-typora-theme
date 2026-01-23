@@ -8,7 +8,7 @@
 :root {
     /* 基础颜色 */
     --bg-color: #ffffff;
-    --text-color: #333333;
+    --text-color: #222222; /* 加深字色 (原 #333)，提高 1080P 下的文字锐度 */
     --primary-color: #007aff;      /* 经典科技蓝 */
     --border-color: #eaeaea;
     
@@ -32,6 +32,22 @@
 
     /* 滚动条 (Windows 优化) */
     --scrollbar-thumb-color: #d1d1d1;
+
+    /* === 活力增强配色 (Lively Colors) - 蓝色统一系 === */
+    
+    /* 加粗文字：深邃蓝 (Deep Blue) - 专业且稳重 */
+    --strong-color: #0b4c8c; 
+    
+    /* 列表符号：跟随主题色 */
+    --marker-color: var(--primary-color);
+    
+    /* 行内代码：清爽蓝标签风格 */
+    --inline-code-bg: #f0f7ff;
+    --inline-code-text: #005bb5;
+    
+    /* 表格表头：清爽蓝 */
+    --table-header-bg: #f0f7ff;
+    --table-header-text: #005bb5;
 }
 
 /* 可以在这里针对该主题做一些微调 */

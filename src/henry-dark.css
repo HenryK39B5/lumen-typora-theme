@@ -36,6 +36,22 @@
 
     /* 告诉 Mermaid (Typora 内部渲染引擎) 这是一个深色主题 */
     --mermaid-theme: dark;
+
+    /* === 活力增强配色 (Lively Colors) - 蓝色/青色统一系 === */
+
+    /* 加粗文字：荧光青 (Cyan) - 极具极客感的强调色 */
+    --strong-color: #4fc3f7;
+
+    /* 列表符号：跟随主题色 */
+    --marker-color: var(--primary-color);
+
+    /* 行内代码：深邃青光 */
+    --inline-code-bg: rgba(79, 195, 247, 0.1);
+    --inline-code-text: #81d4fa;
+
+    /* 表格表头：深海蓝 */
+    --table-header-bg: #212830;
+    --table-header-text: #efefef;
 }
 
 /* ... */
