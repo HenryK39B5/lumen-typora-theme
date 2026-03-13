@@ -76,12 +76,19 @@ body {
 
 /* --- 滚动条美化 --- */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 14px;   /* 加宽滚动条，提升鼠标拖拽命中率 */
+    height: 14px;
 }
 ::-webkit-scrollbar-thumb {
-    border-radius: 4px;
-    background: var(--scrollbar-thumb-color);
+    border-radius: 999px;       /* 胶囊形滑块，更接近现代 App 观感 */
+    border: 3px solid transparent; /* 留出内边距，避免滑块显得过于笨重 */
+    background-color: var(--scrollbar-thumb-color);
+    background-clip: content-box;
+    min-height: 48px;           /* 文档很长时也保证最小可抓取高度 */
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--primary-color);
 }
 ::-webkit-scrollbar-track {
     background: transparent;
@@ -547,10 +554,17 @@ table {
     border-radius: 6px;
     overflow: hidden;
     border: 1px solid var(--border-color);
+    table-layout: auto !important; /* 允许浏览器按内容分配列宽，避免列被压得过窄 */
 }
 table th, table td {
     border: 1px solid var(--border-color);
     padding: 10px 16px;
+    min-width: 8rem;         /* 给单元格一个基础宽度，避免中文被挤成一字一行 */
+    line-height: 1.6;
+    vertical-align: top;
+    white-space: normal;
+    word-break: keep-all;    /* 优先保持中文词句连续，不随意逐字拆行 */
+    overflow-wrap: anywhere; /* 超长英文/链接在必要时仍可换行，避免撑爆布局 */
 }
 table th { 
     background-color: var(--table-header-bg); 
@@ -642,5 +656,3 @@ strong, b {
     padding-left: 2rem !important;
     list-style: none !important;
 }
-
-
