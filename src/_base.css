@@ -288,6 +288,152 @@ body {
     text-align: center;
 }
 
+/* YAML front matter */
+#write pre.md-meta-block {
+    position: relative;
+    margin: 1.25rem 0 2rem;
+    padding: 2.65rem 1.2rem 1rem 1.25rem;
+    background: linear-gradient(160deg, var(--meta-block-bg-start), var(--meta-block-bg-end));
+    border: 1px solid var(--meta-block-border-color);
+    border-left: 4px solid var(--meta-block-accent-color);
+    border-radius: 16px;
+    box-shadow: var(--meta-block-shadow);
+    color: var(--meta-block-text-color) !important;
+    font-family: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+#write pre.md-meta-block::before {
+    content: "Front Matter";
+    position: absolute;
+    top: 0.9rem;
+    left: 1rem;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    background: var(--meta-block-badge-bg);
+    border: 1px solid var(--meta-block-badge-border);
+    color: var(--meta-block-badge-text);
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#write pre.md-meta-block::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, var(--meta-block-accent-color) 0, transparent 42%);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+#write pre.md-meta-block,
+#write pre.md-meta-block *,
+#write pre.md-meta-block .md-meta {
+    color: var(--meta-block-text-color) !important;
+}
+
+/* Fancy TOC */
+.md-toc {
+    position: relative;
+    margin: 2.4rem 0;
+    padding: 2.45rem 1.05rem 1.1rem;
+    background: linear-gradient(160deg, var(--toc-card-bg-start), var(--toc-card-bg-end));
+    border: 1px solid var(--toc-card-border-color);
+    border-radius: 18px;
+    box-shadow: var(--toc-card-shadow);
+    overflow: hidden;
+}
+
+.md-toc::before {
+    content: "Contents";
+    position: absolute;
+    top: 0.82rem;
+    left: 1rem;
+    padding: 0.24rem 0.74rem;
+    border-radius: 999px;
+    background: var(--toc-title-bg);
+    border: 1px solid var(--toc-title-border);
+    color: var(--toc-title-text);
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.md-toc::after {
+    content: "";
+    position: absolute;
+    top: -42px;
+    right: -18px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--toc-dot-color) 0, transparent 68%);
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.md-toc-item {
+    position: relative;
+}
+
+.md-toc-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.48rem 0.82rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: none !important;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.md-toc-inner::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-right: 0.72rem;
+    border-radius: 999px;
+    background: var(--toc-dot-color);
+    box-shadow: 0 0 0 4px var(--toc-dot-halo-color);
+    opacity: 0.78;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.md-toc-inner:hover {
+    color: var(--primary-color);
+    background: var(--toc-item-hover-bg) !important;
+    border-color: var(--toc-item-hover-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    opacity: 1;
+    transform: translateX(6px);
+}
+
+.md-toc-inner:hover::before {
+    opacity: 1;
+    transform: scale(1.18);
+}
+
+.md-toc-h1 .md-toc-inner {
+    margin-left: 0;
+    font-weight: 700;
+    font-size: 1.02em;
+}
+
+.md-toc-h2 .md-toc-inner { margin-left: 1rem; }
+.md-toc-h3 .md-toc-inner { margin-left: 2rem; font-size: 0.96em; }
+.md-toc-h4 .md-toc-inner { margin-left: 3rem; font-size: 0.92em; }
+.md-toc-h5 .md-toc-inner { margin-left: 4rem; font-size: 0.9em; }
+.md-toc-h6 .md-toc-inner { margin-left: 5rem; font-size: 0.88em; }
+
 
 /* ==========================================================================
    4. FANCY 元素 (让主题变得高级的关键)

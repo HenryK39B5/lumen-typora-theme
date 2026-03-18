@@ -31,6 +31,36 @@
     /* 侧边栏 */
     --side-bar-bg-color: #1b1b1f;
     --item-hover-bg-color: #282a32;
+    --sidebar-hover-border-color: rgba(104, 144, 255, 0.16);
+    --sidebar-active-bg-start: rgba(62, 105, 215, 0.24);
+    --sidebar-active-bg-end: rgba(48, 74, 138, 0.34);
+    --sidebar-active-border-color: rgba(98, 136, 245, 0.32);
+    --sidebar-active-text-color: #9ec0ff;
+    --sidebar-active-highlight: rgba(255, 255, 255, 0.08);
+    --sidebar-active-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(79, 124, 255, 0.08);
+    --sidebar-active-indicator-color: #6f96ff;
+    --sidebar-active-indicator-soft: rgba(111, 150, 255, 0.24);
+    --sidebar-active-indicator-glow: rgba(111, 150, 255, 0.34);
+    --meta-block-bg-start: rgba(33, 37, 48, 0.96);
+    --meta-block-bg-end: rgba(23, 25, 33, 0.98);
+    --meta-block-border-color: rgba(93, 111, 160, 0.28);
+    --meta-block-accent-color: rgba(111, 150, 255, 0.9);
+    --meta-block-text-color: #d8e4ff;
+    --meta-block-shadow: 0 16px 34px rgba(0, 0, 0, 0.24);
+    --meta-block-badge-bg: rgba(111, 150, 255, 0.12);
+    --meta-block-badge-border: rgba(111, 150, 255, 0.28);
+    --meta-block-badge-text: #a8c2ff;
+    --toc-card-bg-start: rgba(29, 33, 44, 0.96);
+    --toc-card-bg-end: rgba(21, 24, 31, 0.98);
+    --toc-card-border-color: rgba(87, 108, 156, 0.24);
+    --toc-card-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+    --toc-title-bg: rgba(111, 150, 255, 0.12);
+    --toc-title-border: rgba(111, 150, 255, 0.26);
+    --toc-title-text: #a9c0ff;
+    --toc-item-hover-bg: rgba(66, 96, 181, 0.18);
+    --toc-item-hover-border: rgba(111, 150, 255, 0.24);
+    --toc-dot-color: #7da2ff;
+    --toc-dot-halo-color: rgba(125, 162, 255, 0.14);
 
     /* 滚动条 (Windows 优化 - 深色) */
     --scrollbar-thumb-color: #444a50;
@@ -151,4 +181,60 @@ svg[id^="mermaid"] text,
 /* 激活行背景高亮 (让当前行稍微亮一点，方便定位) */
 .CodeMirror-activeline-background {
     background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Sidebar active-state refinement */
+.file-node-content {
+    margin: 3px 10px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.file-node-content:hover {
+    border-color: var(--sidebar-hover-border-color, transparent);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.file-tree-node.active > .file-node-background,
+.file-list-item.active {
+    background: transparent !important;
+}
+
+.file-tree-node.active > .file-node-content {
+    background: linear-gradient(135deg, var(--sidebar-active-bg-start), var(--sidebar-active-bg-end));
+    border-color: var(--sidebar-active-border-color);
+    color: var(--sidebar-active-text-color, var(--primary-color));
+    box-shadow: inset 0 1px 0 var(--sidebar-active-highlight), var(--sidebar-active-shadow);
+    transform: translateX(2px);
+}
+
+.file-tree-node.active > .file-node-content::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 18px;
+    background: var(--sidebar-active-indicator-color);
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px var(--sidebar-active-indicator-soft), 0 0 14px var(--sidebar-active-indicator-glow);
+}
+
+.file-tree-node.active > .file-node-content .file-node-title,
+.file-tree-node.active > .file-node-content .file-node-icon,
+.file-list-item.active,
+.file-list-item.active .file-list-item-file-name,
+.file-list-item.active .file-list-item-path,
+.file-list-item.active .file-list-item-time {
+    color: var(--sidebar-active-text-color, var(--primary-color)) !important;
+}
+
+.file-tree-node.active > .file-node-content .file-node-icon {
+    opacity: 0.98;
 }
