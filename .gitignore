@@ -1,5 +1,18 @@
-# 忽略参考资料目录
+# 本地 Agent / AI 助手上下文
+AGENTS.md
+GEMINI.md
+
+# 开发资料与参考资料
+docs/
 references/
 
-# 忽略测试样张
+# 本地测试与展示素材
 Theme_Test_Kitchen_Sink.md
+Theme_Showcase.md
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
