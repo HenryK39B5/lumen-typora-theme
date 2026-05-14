@@ -191,7 +191,7 @@ body {
 
 .outline-item {
     margin: 0 !important;
-    padding: 6px 16px !important; 
+    padding: 6px 12px !important;
     border-radius: 0 !important;
     border-left: 2px solid transparent !important;
     transition: none !important;
@@ -202,11 +202,12 @@ body {
 
 /* --- 分级缩进 (核心优化) --- */
 /* 根据标题级别自动调整内边距，体现树状结构 */
-.outline-h1 { padding-left: 16px !important; font-weight: 700 !important; font-size: 0.95rem !important; opacity: 0.85; }
-.outline-h2 { padding-left: 32px !important; font-size: 0.9rem !important; }
-.outline-h3 { padding-left: 48px !important; font-size: 0.88rem !important; }
-.outline-h4 { padding-left: 64px !important; font-size: 0.85rem !important; }
-.outline-h5, .outline-h6 { padding-left: 80px !important; font-size: 0.85rem !important; }
+.outline-h1 { padding-left: 12px !important; font-weight: 700 !important; font-size: 0.95rem !important; opacity: 0.85; }
+.outline-h2 { padding-left: 22px !important; font-size: 0.9rem !important; }
+.outline-h3 { padding-left: 32px !important; font-size: 0.88rem !important; }
+.outline-h4 { padding-left: 42px !important; font-size: 0.85rem !important; }
+.outline-h5 { padding-left: 52px !important; font-size: 0.85rem !important; }
+.outline-h6 { padding-left: 62px !important; font-size: 0.85rem !important; }
 
 /* 悬停效果 */
 .outline-item:hover {
@@ -229,6 +230,8 @@ body {
 .outline-label {
     letter-spacing: 0.01em;
     line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 
 /* ==========================================================================
