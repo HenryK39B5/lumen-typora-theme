@@ -29,14 +29,14 @@ html {
 }
 
 body {
-    /* 
+    /*
        字体策略：经典复古与书卷气
        1. 英文：Times New Roman > Georgia (Mac/Linux 替补)
        2. 中文：楷体 > 华文楷体 (Mac) > 微软雅黑 (保底)
     */
     font-family: var(--font-reading);
-    
-    /* 
+
+    /*
        === 智能抗锯齿策略 (Smart Font Smoothing) ===
        默认 (针对 1080P/低分屏): 使用 'subpixel-antialiased' (即 auto)。
        这会调用 Windows 的 ClearType 技术，利用红蓝次像素把字渲染得更黑、更实、更锐利。
@@ -45,13 +45,13 @@ body {
     -webkit-font-smoothing: auto;
     -moz-osx-font-smoothing: auto;
 
-    font-weight: 400; 
+    font-weight: 400;
     color: var(--color-text);
     background: var(--color-bg);
 }
 
-/* 
-   针对高分屏 (High DPI / Retina, 如 2.5K 笔记本) 
+/*
+   针对高分屏 (High DPI / Retina, 如 2.5K 笔记本)
    当屏幕像素比大于 1.25 (即 Windows 缩放 > 125%) 时，
    切换回 'antialiased'，让字体边缘更平滑细腻，减少锯齿感。
 */
@@ -139,7 +139,7 @@ body {
     color: var(--color-accent);
     font-weight: 600;
     /* 移除旧的左边框，改用左侧小圆点指示器 */
-    border-left: none; 
+    border-left: none;
     box-shadow: none;
     position: relative;
 }
@@ -519,7 +519,7 @@ h1 b, h2 b, h3 b, h4 b, h5 b, h6 b {
 }
 
 /* 修复大纲列表内的加粗颜色 (防止侧边栏变红/黄) */
-.outline-item strong, 
+.outline-item strong,
 .outline-item b {
     color: inherit !important;
     font-weight: inherit !important;
@@ -532,10 +532,10 @@ h1 { font-size: 2.2rem; border-bottom: 1px solid var(--color-border); padding-bo
    ========================================================================== */
 
 /* H2: modern chapter heading with a restrained accent rule */
-h2 { 
-    font-size: 1.8rem; 
-    padding-bottom: 0.4rem; 
-    margin-top: 2.4em; 
+h2 {
+    font-size: 1.8rem;
+    padding-bottom: 0.4rem;
+    margin-top: 2.4em;
     border-bottom: none; /* 去除传统边框 */
     border-left: none;
     padding-left: 0;
@@ -556,8 +556,8 @@ h2::after {
 }
 
 /* H3: 现代化小节 - 极客风双斜杠前缀 */
-h3 { 
-    font-size: 1.45rem; 
+h3 {
+    font-size: 1.45rem;
     margin-top: 1.8em;
     padding-left: 0;
     display: flex; /* 让图标和文字对齐 */
@@ -648,7 +648,7 @@ code {
     font-family: var(--font-code);
     padding: 2px 6px;
     border-radius: 4px;
-    background-color: var(--component-inline-code-bg); 
+    background-color: var(--component-inline-code-bg);
     color: var(--component-inline-code-text);
     font-size: 0.9em;
 }
@@ -707,13 +707,13 @@ code {
 }
 
 /* 列表 - 符号彩色化 */
-ul, ol { 
-    padding-left: 2rem; 
-    color: var(--component-marker); 
+ul, ol {
+    padding-left: 2rem;
+    color: var(--component-marker);
 }
-li { 
-    margin-bottom: 0.5rem; 
-    color: var(--color-text); 
+li {
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
 }
 
 /* 表格 (保持斑马纹) */
@@ -736,10 +736,10 @@ table th, table td {
     word-break: keep-all;    /* 优先保持中文词句连续，不随意逐字拆行 */
     overflow-wrap: anywhere; /* 超长英文/链接在必要时仍可换行，避免撑爆布局 */
 }
-table th { 
-    background-color: var(--component-table-header-bg); 
-    color: var(--component-table-header-text); 
-    font-weight: 600; 
+table th {
+    background-color: var(--component-table-header-bg);
+    color: var(--component-table-header-text);
+    font-weight: 600;
 }
 table tbody tr:nth-child(even) { background-color: var(--component-table-stripe-bg); }
 
@@ -770,9 +770,9 @@ strong, b {
 
 /* Markdown 标记符号变淡 */
 .md-meta {
-    color: var(--color-text-muted); 
+    color: var(--color-text-muted);
     font-family: monospace;
-    opacity: 0.5; 
+    opacity: 0.5;
 }
 
 /* ==========================================================================
@@ -791,12 +791,12 @@ strong, b {
     left: -2px;  /* 水平微调 */
     margin: 0;
     z-index: 10;
-    
+
     /* 核心：使用 SVG 背景图 */
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    
+
     /* 默认状态：空心圆 (灰色) */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E");
     transition: all 0.2s ease;
@@ -1213,4 +1213,3 @@ strong, b {
         padding-left: 1.35rem !important;
     }
 }
-
