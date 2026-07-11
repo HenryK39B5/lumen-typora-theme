@@ -127,7 +127,6 @@ body {
 /* 悬停 */
 .file-node-content:hover {
     background-color: var(--color-surface-muted);
-    transform: translateX(2px); /* 微微右移交互 */
 }
 .file-node-content:hover .file-node-icon,
 .file-node-content:hover .file-node-title {
@@ -141,7 +140,7 @@ body {
     font-weight: 600;
     /* 移除旧的左边框，改用左侧小圆点指示器 */
     border-left: none; 
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05); /* 轻微投影 */
+    box-shadow: none;
     position: relative;
 }
 
@@ -296,11 +295,11 @@ body {
     position: relative;
     margin: 1.25rem 0 2rem;
     padding: 2.65rem 1.2rem 1rem 1.25rem;
-    background: linear-gradient(160deg, var(--component-meta-bg), var(--component-meta-bg));
+    background: var(--component-meta-bg);
     border: 1px solid var(--color-border);
-    border-left: 4px solid var(--color-accent);
-    border-radius: 16px;
-    box-shadow: var(--shadow-subtle);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 6px;
+    box-shadow: none;
     color: var(--component-meta-text) !important;
     font-family: var(--font-code);
     font-size: 0.92rem;
@@ -316,7 +315,7 @@ body {
     top: 0.9rem;
     left: 1rem;
     padding: 0.22rem 0.7rem;
-    border-radius: 999px;
+    border-radius: 4px;
     background: var(--color-accent-soft);
     border: 1px solid var(--color-border);
     color: var(--color-accent-strong);
@@ -325,15 +324,6 @@ body {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-}
-
-#write pre.md-meta-block::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at top right, var(--color-accent) 0, transparent 42%);
-    opacity: 0.16;
-    pointer-events: none;
 }
 
 #write pre.md-meta-block,
@@ -347,10 +337,10 @@ body {
     position: relative;
     margin: 2.4rem 0;
     padding: 2.45rem 1.05rem 1.1rem;
-    background: linear-gradient(160deg, var(--component-toc-bg), var(--component-toc-bg));
+    background: var(--component-toc-bg);
     border: 1px solid var(--color-border);
-    border-radius: 18px;
-    box-shadow: var(--shadow-subtle);
+    border-radius: 6px;
+    box-shadow: none;
     overflow: hidden;
 }
 
@@ -360,7 +350,7 @@ body {
     top: 0.82rem;
     left: 1rem;
     padding: 0.24rem 0.74rem;
-    border-radius: 999px;
+    border-radius: 4px;
     background: var(--color-accent-soft);
     border: 1px solid var(--color-border);
     color: var(--color-accent-strong);
@@ -369,18 +359,6 @@ body {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-}
-
-.md-toc::after {
-    content: "";
-    position: absolute;
-    top: -42px;
-    right: -18px;
-    width: 150px;
-    height: 150px;
-    background: radial-gradient(circle, var(--color-accent) 0, transparent 68%);
-    opacity: 0.1;
-    pointer-events: none;
 }
 
 .md-toc-item {
@@ -393,9 +371,9 @@ body {
     width: 100%;
     padding: 0.48rem 0.82rem;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 4px;
     background: none !important;
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .md-toc-inner::before {
@@ -406,7 +384,7 @@ body {
     margin-right: 0.72rem;
     border-radius: 999px;
     background: var(--color-accent);
-    box-shadow: 0 0 0 4px var(--color-accent-soft);
+    box-shadow: none;
     opacity: 0.78;
     transition: transform 0.18s ease, opacity 0.18s ease;
 }
@@ -415,14 +393,11 @@ body {
     color: var(--color-accent);
     background: var(--color-accent-soft) !important;
     border-color: var(--color-border);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
     opacity: 1;
-    transform: translateX(6px);
 }
 
 .md-toc-inner:hover::before {
     opacity: 1;
-    transform: scale(1.18);
 }
 
 .md-toc-h1 .md-toc-inner {
@@ -556,7 +531,7 @@ h1 { font-size: 2.2rem; border-bottom: 1px solid var(--color-border); padding-bo
    标题层级区分优化 (Modern Fancy Edition)
    ========================================================================== */
 
-/* H2: 现代化大章节 - 渐变光条风格 */
+/* H2: modern chapter heading with a restrained accent rule */
 h2 { 
     font-size: 1.8rem; 
     padding-bottom: 0.4rem; 
@@ -565,19 +540,18 @@ h2 {
     border-left: none;
     padding-left: 0;
     position: relative;
-    letter-spacing: 0.02em; /* 增加呼吸感 */
+    letter-spacing: 0;
 }
 
-/* H2 底部的渐变光条 (从左向右渐隐) */
 h2::after {
     content: "";
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100%;
+    width: 3.5rem;
     height: 2px;
-    background: linear-gradient(90deg, var(--color-accent) 0%, transparent 100%);
-    opacity: 0.6;
+    background: var(--color-accent);
+    opacity: 0.72;
     border-radius: 2px;
 }
 
@@ -590,18 +564,18 @@ h3 {
     align-items: center;
 }
 
-/* H3 前缀: // 双斜杠 (带有半透明背景) */
+/* H3 prefix keeps the technical identity without a filled badge. */
 h3::before {
     content: "//";
     font-family: var(--font-code);
     font-weight: 800;
     color: var(--color-accent);
-    background-color: var(--color-accent-soft); /* 使用半透明主题蓝，更通透 */
-    padding: 2px 8px;
-    margin-right: 12px;
-    border-radius: 6px;
-    font-size: 0.6em;
-    letter-spacing: -1px;
+    background: none;
+    padding: 0;
+    margin-right: 0.65rem;
+    border-radius: 0;
+    font-size: 0.68em;
+    letter-spacing: 0;
     vertical-align: middle;
 }
 
@@ -614,33 +588,19 @@ h4 {
     font-weight: 600;
 }
 
-/* 引用块 (Magazine Style Card) */
+/* Blockquote: quiet editorial surface without decorative watermark. */
 blockquote {
-    border-left: none !important; /* 移除传统竖线 */
-    background-color: var(--component-blockquote-bg);
-    /* 左侧留出更多空间给大引号 */
-    padding: 18px 24px 18px 54px; 
-    border-radius: 8px; /* 四周圆角 */
-    color: var(--color-text);
-    margin: 1.5em 0;
-    font-family: "KaiTi", var(--font-reading);
     position: relative;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* 稍微加深一点阴影，更有质感 */
-    overflow: hidden; /* 防止引号溢出 */
-}
-
-/* 装饰性大引号 */
-blockquote::before {
-    content: "“";
-    position: absolute;
-    top: -15px; /* 向上微调，让引号悬挂 */
-    left: 12px;
-    font-size: 5rem; /* 巨大 */
-    line-height: 1;
-    font-family: var(--font-reading); /* 必须用衬线体才优雅 */
-    color: var(--color-accent);
-    opacity: 0.15; /* 极淡，不抢视线 */
-    pointer-events: none; /* 防止遮挡文字选区 */
+    margin: 1.5rem 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--component-blockquote-border);
+    border-left: 3px solid var(--color-accent) !important;
+    border-radius: 6px;
+    background: var(--component-blockquote-bg);
+    color: var(--component-blockquote-text);
+    box-shadow: none;
+    font-family: var(--font-reading);
+    line-height: 1.8;
 }
 
 /* 代码块 (Mac Terminal Style) */
@@ -652,11 +612,19 @@ blockquote::before {
     padding-bottom: 1rem;
     font-family: var(--font-code);
     font-size: 0.95rem;
-    border-radius: 8px;
+    border-radius: 6px;
     background-color: var(--component-code-bg);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--component-code-border);
     position: relative;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); /* 增加窗口阴影 */
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
 
 /* 红绿灯按钮 */
@@ -683,6 +651,59 @@ code {
     background-color: var(--component-inline-code-bg); 
     color: var(--component-inline-code-text);
     font-size: 0.9em;
+}
+
+/* CodeMirror syntax roles are palette tokens, not theme-specific selectors. */
+.cm-s-inner .cm-keyword { color: var(--syntax-keyword) !important; }
+.cm-s-inner .cm-operator,
+.cm-s-inner .cm-string-2,
+.cm-s-inner .cm-qualifier { color: var(--syntax-operator) !important; }
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-tag { color: var(--syntax-variable) !important; }
+.cm-s-inner .cm-variable-2,
+.cm-s-inner .cm-meta { color: var(--syntax-variable-muted) !important; }
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-builtin { color: var(--syntax-type) !important; }
+.cm-s-inner .cm-atom,
+.cm-s-inner .cm-number,
+.cm-s-inner .cm-attribute { color: var(--syntax-number) !important; }
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-property { color: var(--syntax-function) !important; }
+.cm-s-inner .cm-string { color: var(--syntax-string) !important; }
+.cm-s-inner .cm-comment {
+    color: var(--syntax-comment) !important;
+    font-style: italic;
+}
+
+.CodeMirror-cursor {
+    width: 0 !important;
+    border-left: 2px solid var(--color-focus) !important;
+    border-right: none !important;
+}
+
+.CodeMirror {
+    caret-color: var(--color-focus) !important;
+}
+
+.CodeMirror-activeline-background {
+    background: var(--color-accent-soft) !important;
+}
+
+/* Mermaid roles preserve diagram hierarchy in both light and dark modes. */
+.mermaid text,
+.mermaid .label text,
+.mermaid foreignObject div {
+    fill: var(--component-mermaid-text) !important;
+    color: var(--component-mermaid-text) !important;
+}
+
+.mermaid .grid .tick line {
+    stroke: var(--component-mermaid-grid) !important;
+}
+
+.mermaid .task {
+    fill: var(--component-mermaid-task) !important;
+    stroke: var(--component-mermaid-task-border) !important;
 }
 
 /* 列表 - 符号彩色化 */

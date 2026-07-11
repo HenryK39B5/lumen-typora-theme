@@ -43,4 +43,16 @@
     --component-mermaid-grid: #c6d4e3;
     --component-mermaid-task: #6d9fda;
     --component-mermaid-task-border: #2777cf;
+
+    --syntax-keyword: #7b3fa1;
+    --syntax-operator: #187989;
+    --syntax-variable: #b13c49;
+    --syntax-variable-muted: #4e5968;
+    --syntax-type: #8a6518;
+    --syntax-number: #9a591f;
+    --syntax-function: #175da9;
+    --syntax-string: #397a32;
+    --syntax-comment: #6e7781;
+    --syntax-tag: #a93f4b;
+    --syntax-property: #175da9;
 }
