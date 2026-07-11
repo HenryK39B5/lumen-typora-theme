@@ -189,10 +189,20 @@ README content will be renamed from Azure Series to Lumen Series and explain the
 
 The old Azure poster remains only as a temporary historical asset while implementation is underway. A new four-theme Lumen poster is required before the visual release is considered complete, but its production belongs to a later user-directed phase after the image tool is selected.
 
+## Future Color Roadmap
+
+The current release remains limited to Azure and Forest so the shared system can be refined against two distinct color identities before it is generalized further.
+
+`Lumen Graphite` is the preferred next family. Its near-achromatic, professional character would add a focused writing mode while serving as an architectural test: a well-designed semantic token layer should allow Graphite Light and Dark to be introduced primarily through new entry-file values, with little or no component CSS duplication.
+
+`Lumen Burgundy` is a later candidate. Muted wine and pomegranate accents could provide a more editorial and literary identity, but red must remain a limited accent rather than a large reading surface or pervasive emphasis color.
+
+Neither future family is part of the present implementation or verification scope. Their eventual design requires a separate brainstorming, specification, and visual review cycle.
+
 ## Non-Goals
 
 - Preserving old Azure filenames or directory compatibility
-- Adding more color families beyond Azure and Forest
+- Adding color families beyond Azure and Forest in the current release
 - Replacing the existing reading-font character with a generic sans-serif design
 - Bundling or redistributing font files
 - Turning Forest into a terminal-green or high-saturation theme
