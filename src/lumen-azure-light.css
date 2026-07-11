@@ -1,0 +1,46 @@
+@import "lumen-series/_base.css";
+
+/** Lumen Azure Light - clear, rational, modern. */
+:root {
+    --color-bg: #ffffff;
+    --color-surface: #fcfdff;
+    --color-surface-muted: #f4f8fc;
+    --color-text: #22272e;
+    --color-text-muted: #5d6875;
+    --color-heading: #143f78;
+    --color-accent: #2777cf;
+    --color-accent-strong: #175da9;
+    --color-accent-interactive: #126bd6;
+    --color-accent-soft: rgba(39, 119, 207, 0.10);
+    --color-border: #dce6f1;
+    --color-selection: rgba(39, 119, 207, 0.20);
+    --color-focus: #126bd6;
+    --shadow-subtle: 0 2px 8px rgba(24, 59, 96, 0.05);
+    --shadow-elevated: 0 10px 28px rgba(24, 59, 96, 0.11);
+
+    --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
+    --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
+    --font-code: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, monospace;
+
+    --component-blockquote-bg: #f5f8fc;
+    --component-blockquote-text: #40546b;
+    --component-blockquote-border: #dce6f1;
+    --component-code-bg: #f8fafc;
+    --component-code-border: #dae3ee;
+    --component-inline-code-bg: #edf5ff;
+    --component-inline-code-text: #175da9;
+    --component-table-header-bg: #edf5ff;
+    --component-table-header-text: #175da9;
+    --component-table-stripe-bg: #f8fafc;
+    --component-sidebar-bg: #fbfcfe;
+    --component-sidebar-active-text: #175da9;
+    --component-toc-bg: #f7faff;
+    --component-meta-bg: #f5f9fe;
+    --component-meta-text: #405d7d;
+    --component-scrollbar-thumb: #c8d3df;
+    --component-marker: #2777cf;
+    --component-mermaid-text: #26384d;
+    --component-mermaid-grid: #c6d4e3;
+    --component-mermaid-task: #6d9fda;
+    --component-mermaid-task-border: #2777cf;
+}

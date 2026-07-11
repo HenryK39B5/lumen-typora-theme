@@ -1,0 +1,58 @@
+@import "lumen-series/_base.css";
+
+/** Lumen Forest Dark - green-charcoal depth with pine-teal interaction. */
+:root {
+    --color-bg: #191d1b;
+    --color-surface: #202622;
+    --color-surface-muted: #283029;
+    --color-text: #d6ded9;
+    --color-text-muted: #9caaa1;
+    --color-heading: #edf5f0;
+    --color-accent: #68a383;
+    --color-accent-strong: #a2cdb5;
+    --color-accent-interactive: #62b7a6;
+    --color-accent-soft: rgba(104, 163, 131, 0.16);
+    --color-border: #354139;
+    --color-selection: rgba(98, 183, 166, 0.28);
+    --color-focus: #62b7a6;
+    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.18);
+    --shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.30);
+
+    --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
+    --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
+    --font-code: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, monospace;
+
+    --component-blockquote-bg: #232b26;
+    --component-blockquote-text: #bdcbc2;
+    --component-blockquote-border: #3a4a40;
+    --component-code-bg: #1f2521;
+    --component-code-border: #3a463e;
+    --component-inline-code-bg: rgba(98, 183, 166, 0.12);
+    --component-inline-code-text: #8fd0c2;
+    --component-table-header-bg: #29332d;
+    --component-table-header-text: #e0e9e3;
+    --component-table-stripe-bg: #212723;
+    --component-sidebar-bg: #1b211d;
+    --component-sidebar-active-text: #add3bd;
+    --component-toc-bg: #202822;
+    --component-meta-bg: #222a25;
+    --component-meta-text: #c2d6c8;
+    --component-scrollbar-thumb: #4a574f;
+    --component-marker: #72b491;
+    --component-mermaid-text: #d6ded9;
+    --component-mermaid-grid: #4b5b51;
+    --component-mermaid-task: #527f68;
+    --component-mermaid-task-border: #62b7a6;
+
+    --syntax-keyword: #c792ca;
+    --syntax-operator: #65b9ad;
+    --syntax-variable: #e08b86;
+    --syntax-variable-muted: #b7c2ba;
+    --syntax-type: #d9bd7c;
+    --syntax-number: #d39a6a;
+    --syntax-function: #73a9d8;
+    --syntax-string: #8fbd78;
+    --syntax-comment: #839087;
+    --syntax-tag: #df8785;
+    --syntax-property: #73a9d8;
+}

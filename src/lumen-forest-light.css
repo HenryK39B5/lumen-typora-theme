@@ -1,0 +1,46 @@
+@import "lumen-series/_base.css";
+
+/** Lumen Forest Light - deep emerald identity with pine-teal interaction. */
+:root {
+    --color-bg: #ffffff;
+    --color-surface: #fbfdfb;
+    --color-surface-muted: #f1f7f3;
+    --color-text: #222923;
+    --color-text-muted: #5c6a61;
+    --color-heading: #174b35;
+    --color-accent: #2f7d57;
+    --color-accent-strong: #1d6144;
+    --color-accent-interactive: #147d6a;
+    --color-accent-soft: rgba(47, 125, 87, 0.10);
+    --color-border: #d7e7dd;
+    --color-selection: rgba(20, 125, 106, 0.20);
+    --color-focus: #147d6a;
+    --shadow-subtle: 0 2px 8px rgba(24, 70, 48, 0.05);
+    --shadow-elevated: 0 10px 28px rgba(24, 70, 48, 0.11);
+
+    --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
+    --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
+    --font-code: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, monospace;
+
+    --component-blockquote-bg: #f1f7f3;
+    --component-blockquote-text: #385648;
+    --component-blockquote-border: #d7e7dd;
+    --component-code-bg: #f5f8f6;
+    --component-code-border: #d6e4dc;
+    --component-inline-code-bg: #eaf5ef;
+    --component-inline-code-text: #1d6144;
+    --component-table-header-bg: #eaf5ef;
+    --component-table-header-text: #1d6144;
+    --component-table-stripe-bg: #f7faf8;
+    --component-sidebar-bg: #fbfdfb;
+    --component-sidebar-active-text: #1d6144;
+    --component-toc-bg: #f4faf6;
+    --component-meta-bg: #f2f8f4;
+    --component-meta-text: #365c48;
+    --component-scrollbar-thumb: #c8d8ce;
+    --component-marker: #2f7d57;
+    --component-mermaid-text: #263c31;
+    --component-mermaid-grid: #c7d9cf;
+    --component-mermaid-task: #6ea487;
+    --component-mermaid-task-border: #2f7d57;
+}
