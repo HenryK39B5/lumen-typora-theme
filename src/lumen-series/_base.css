@@ -743,6 +743,25 @@ table th {
 }
 table tbody tr:nth-child(even) { background-color: var(--component-table-stripe-bg); }
 
+@media screen and (max-width: 600px) {
+    table {
+        table-layout: fixed !important;
+    }
+
+    table th,
+    table td {
+        min-width: 0;
+        padding: 8px 10px;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    code {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
+
 /* 加粗文字 - 色彩增强 */
 strong, b {
     color: var(--color-accent-strong);
@@ -836,6 +855,33 @@ strong, b {
 }
 
 @media print {
+    :root {
+        --color-bg: #ffffff;
+        --color-surface: #ffffff;
+        --color-surface-muted: #f7f7f7;
+        --color-text: #111111;
+        --color-text-muted: #555555;
+        --color-heading: #111111;
+        --color-accent: #777777;
+        --color-accent-strong: #222222;
+        --color-accent-interactive: #333333;
+        --color-accent-soft: #eeeeee;
+        --color-border: #d5d5d5;
+        --component-blockquote-bg: #f7f7f7;
+        --component-blockquote-text: #333333;
+        --component-blockquote-border: #d5d5d5;
+        --component-code-bg: #f7f7f7;
+        --component-code-border: #d5d5d5;
+        --component-inline-code-bg: #f0f0f0;
+        --component-inline-code-text: #222222;
+        --component-table-header-bg: #eeeeee;
+        --component-table-header-text: #222222;
+        --component-table-stripe-bg: #f8f8f8;
+        --component-toc-bg: #f7f7f7;
+        --component-meta-bg: #f7f7f7;
+        --component-meta-text: #222222;
+    }
+
     html {
         font-size: 14px;
         background: #ffffff !important;
@@ -845,8 +891,8 @@ strong, b {
         background: #ffffff !important;
         color: #111111 !important;
         max-width: none !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        -webkit-print-color-adjust: economy;
+        print-color-adjust: economy;
     }
 
     html,
@@ -963,19 +1009,16 @@ strong, b {
 
     blockquote {
         margin: 0.65rem 0;
-        padding: 0.55rem 0.75rem 0.55rem 1.6rem;
+        padding: 0.55rem 0.75rem;
+        background: #f7f7f7 !important;
+        border-color: #d5d5d5 !important;
+        border-left-color: #777777 !important;
+        color: #333333 !important;
         border-radius: 5px;
         box-shadow: none;
         overflow: visible;
         page-break-inside: auto;
         break-inside: auto;
-    }
-
-    blockquote::before {
-        top: 0.05rem;
-        left: 0.32rem;
-        font-size: 2.25rem;
-        opacity: 0.08;
     }
 
     .md-fences {
@@ -989,6 +1032,9 @@ strong, b {
         white-space: pre-wrap;
         page-break-inside: auto;
         break-inside: auto;
+        background: #f7f7f7 !important;
+        border-color: #d5d5d5 !important;
+        color: #222222 !important;
     }
 
     .md-fences::before {
@@ -1002,6 +1048,8 @@ strong, b {
     code {
         padding: 0.05rem 0.26rem;
         font-size: 0.84em;
+        background: #f0f0f0 !important;
+        color: #222222 !important;
     }
 
     table {
@@ -1011,6 +1059,7 @@ strong, b {
         overflow: visible;
         page-break-inside: auto;
         break-inside: auto;
+        background: #ffffff !important;
     }
 
     table th,
@@ -1020,6 +1069,23 @@ strong, b {
         line-height: 1.32;
         word-break: normal;
         overflow-wrap: anywhere;
+        border-color: #d5d5d5 !important;
+        color: #222222 !important;
+    }
+
+    table th {
+        background: #eeeeee !important;
+    }
+
+    table tbody tr:nth-child(even) {
+        background: #f8f8f8 !important;
+    }
+
+    strong,
+    b,
+    a,
+    li {
+        color: #111111 !important;
     }
 
     thead {
@@ -1072,11 +1138,23 @@ strong, b {
         overflow: visible;
         page-break-inside: auto;
         break-inside: auto;
+        background: #f7f7f7 !important;
+        border-color: #d5d5d5 !important;
+        color: #222222 !important;
     }
 
     #write pre.md-meta-block {
         font-size: 0.78rem;
         line-height: 1.38;
+        border-left-color: #777777 !important;
+    }
+
+    #write pre.md-meta-block,
+    #write pre.md-meta-block *,
+    #write pre.md-meta-block .md-meta,
+    .md-toc,
+    .md-toc * {
+        color: #222222 !important;
     }
 
     #write pre.md-meta-block::before,
