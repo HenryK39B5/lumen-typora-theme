@@ -1,141 +1,110 @@
-# Azure Series：Typora 现代写作主题
+# Lumen Series：清晰、安静的 Typora 写作主题
 
-Azure Series 是一套为 Typora 设计的现代化写作主题，包含 **Azure Light** 与 **Azure Dark** 两个版本。它的目标不是简单换一组颜色，而是把 Markdown 写作界面打磨成更接近现代桌面 App 的阅读体验：清爽、立体、克制，同时保留足够高的信息密度。
+Lumen Series 是一套面向长文写作、技术文档和 PDF 导出的 Typora 主题。它保留衬线正文与现代应用界面的组合，用更克制的圆角、边框和强调色建立层级，让内容始终处于视觉中心。
 
-如果你喜欢 Apple 风格的圆角、阴影、半透明层次，也希望 Typora 在 Windows 屏幕阅读和 PDF 导出时都保持稳定、漂亮、可读，那么这套主题会很适合你。
+| 配色 | Light | Dark | 气质 |
+| --- | --- | --- | --- |
+| Azure | Lumen Azure Light | Lumen Azure Dark | 清透、理性、现代 |
+| Forest | Lumen Forest Light | Lumen Forest Dark | 沉静、自然、舒适 |
 
-![Azure Series 主题预览海报](assets/preview/azure-series-poster.png)
+> Lumen 的新版四主题海报将在后续单独制作。仓库中的 legacy 海报仅用于保留改版前的历史展示，不代表当前最终效果。
 
-> 海报基于 Azure Series 的实际主题效果制作，用于展示浅色、深色、代码块、引用块、表格、目录等核心视觉特性。
+## 设计原则
 
-## 为什么做 Azure Series
+- **内容优先**：正文和标题承担主要层级，颜色用于导航、强调和交互状态。
+- **统一组件语言**：Azure 与 Forest 共用相同的排版、间距、圆角和交互规则。
+- **克制的现代感**：引用、目录、元信息和代码块以细边框与轻表面色分层，减少装饰光晕和持续阴影。
+- **明确的配色身份**：Azure 使用蓝色表达清晰与理性；Forest 使用深林翡翠表达稳定，以松针青绿提示交互。
+- **可靠导出**：针对 A4 PDF 的边距、分页、表格、代码块和图片进行专门处理。
 
-Typora 本身足够轻量，但默认主题往往更接近传统文档样式。Azure Series 希望补上两个体验缺口：
+## 主要特性
 
-- **屏幕阅读更像现代应用**：代码块、引用块、图片、目录、文档元信息都具有明确的视觉层级，不再只是平面文本。
-- **导出 PDF 更适合真实使用**：A4 页面、标题间距、表格密度、代码块高度和分页稳定性都做了专门处理，避免导出后空白过多或页顶页底被裁切。
+### 长文排版
 
-主题整体围绕蓝色与青色系统展开。浅色模式偏清爽、通透，适合长文和学习笔记；深色模式偏 One Dark Pro 气质，更适合夜间写作、技术文档和代码阅读。
+正文宽度、段落行高和 H1-H6 层级适合桌面阅读。标题继续使用衬线字体，并以短强调线和紧凑的 `//` 标记建立现代辨识度。
 
-## 主题特性
+### 安静的结构化组件
 
-### 现代 App 级视觉组件
+引用块采用细边框和左侧强调线，不再使用大引号水印。文内目录与 YAML 元信息保留清晰层级，同时减少大圆角、强渐变和浮起阴影。
 
-Azure Series 对 Typora 常见元素做了完整的 UI 化处理：
+### 代码与技术内容
 
-- **Mac 终端风代码块**：带红黄绿窗口控制点、圆角边框和轻微阴影，代码区域更像独立的阅读卡片。
-- **杂志风引用块**：移除传统粗竖线，用大引号水印、圆角背景和柔和阴影强化引用辨识度。
-- **电影感图片呈现**：图片自动获得圆角、阴影与悬浮反馈，适合放置截图、插图和视觉资料。
-- **卡片式文档元信息**：YAML 元信息以徽章化卡片展示，保留信息结构但减少原始配置感。
-- **精致的文内目录**：目录块具有渐变背景、层级缩进、圆点导引和悬停反馈，适合长文导航。
+代码块保留 macOS 窗口控制点，使用多色语义高亮。Azure 与 Forest 的品牌色不会覆盖字符串、关键字、数字等代码语义。Mermaid 在明暗模式下分别处理文字、网格和任务块。
 
-### 统一的 Azure 视觉系统
+### Windows 与高 DPI
 
-主题采用统一的蓝色 / 青色体系，而不是零散堆叠强调色：
+主题针对 Windows 字体显示、滚动条命中区域、1080p 和高 DPI 阅读进行优化。侧边栏、大纲和编辑区使用各自适合的字体角色。
 
-- 正文强调、链接、列表符号、表头、侧边栏选中态保持一致的 Azure 气质。
-- 浅色模式使用经典科技蓝，清爽、明亮，适合白天阅读和学术笔记。
-- 深色模式使用深空背景与冷色高亮，搭配 One Dark Pro 风格代码高亮，长时间写代码和读技术文档更舒适。
+### PDF 导出
 
-### 为 Windows 屏幕阅读优化
+打印样式使用白色页面和紧凑的 A4 排版，即使从 Dark 主题导出也不会生成高耗墨的深色页面。表格、代码块、引用和分页均有独立规则。
 
-Azure Series 特别关注 Windows 下 Typora 的实际显示效果：
+## 字体
 
-- 正文阅读宽度控制在更适合桌面屏幕的范围，避免 24 寸以上显示器一行过长。
-- 针对 1080P 与高 DPI 屏幕使用不同字体平滑策略，兼顾锐利度和细腻感。
-- 字体栈以 Times New Roman、Georgia、楷体、微软雅黑为核心，形成复古但不老旧的文档气质。
-- 滚动条加宽并优化命中区域，更适合鼠标拖拽。
+Lumen 不打包字体，而是使用本机已安装字体和完整回退链：
 
-### 更适合长文的大纲与侧边栏
+- 阅读与标题：`Times New Roman`、`Georgia`、楷体系列、`Microsoft YaHei`、`serif`
+- 界面与标签：`Segoe UI`、`Microsoft YaHei`、`sans-serif`
+- 代码：`JetBrains Mono`、`Cascadia Code`、`Fira Code`、`SFMono-Regular`、`Consolas`
 
-侧边栏和大纲参考现代文档站点的导航方式：
+Windows 默认字体已经可以完整使用主题，不要求额外安装。推荐安装 **JetBrains Mono** 以获得预期的代码显示效果；Cascadia Code 和 Fira Code 是合适的替代项。中文正文会根据系统情况回退到楷体或微软雅黑。
 
-- 文件树选中项使用圆角卡片、渐变背景和左侧指示条。
-- 大纲按 H1-H6 分级缩进，当前阅读位置清晰可见。
-- 悬停和选中态保持克制，不用过度动画干扰写作。
+缺少可选字体不会破坏布局，但会改变局部气质。PDF 导出使用导出设备可用的本机字体；需要跨设备交付时，请检查字体替换后的分页和字宽。
 
-### PDF 导出专门优化
-
-Azure Series 不只关注 Typora 编辑界面，也针对导出做了独立的打印样式：
-
-- A4 页面边距与字号更紧凑，减少无效留白。
-- 标题、段落、列表、引用块、代码块、表格在 PDF 中重新压缩间距。
-- 导出时弱化阴影与动效，保留结构和可读性。
-- 重置 Typora / Chromium 导出容器，降低页顶、页底内容被裁切的概率。
-- 表格兼顾中文连续性与长英文、链接换行，避免一字一行或撑破版面。
-
-## 适合谁使用
-
-Azure Series 尤其适合这些使用场景：
-
-- 使用 Typora 写学习笔记、课程资料、知识库和读书笔记。
-- 写技术文档、代码说明、项目设计文档。
-- 需要经常把 Markdown 导出为 PDF。
-- 喜欢清爽、现代、有层次感的蓝色系界面。
-- 在 Windows 上使用 Typora，并且在意字体显示、滚动条、表格和 PDF 细节。
-
-## 安装方法
+## 安装
 
 1. 下载或克隆本仓库。
-2. 打开 Typora，进入 `文件` -> `偏好设置` -> `外观`。
+2. 在 Typora 中打开 `文件` -> `偏好设置` -> `外观`。
 3. 点击 `打开主题文件夹`。
-4. 将 `src` 目录下的以下内容复制到 Typora 主题文件夹：
-   - `azure-light.css`
-   - `azure-dark.css`
-   - `azure-series/`
-5. 重启 Typora。
-6. 在 Typora 顶部菜单 `主题` 中选择 `Azure Light` 或 `Azure Dark`。
-
-安装后的 Typora 主题文件夹结构应类似：
+4. 将 `src` 中四个入口文件和 `lumen-series` 文件夹复制到主题文件夹。
+5. 重启 Typora，在 `主题` 菜单中选择需要的 Lumen 主题。
 
 ```text
 themes/
-  azure-light.css
-  azure-dark.css
-  azure-series/
+  lumen-azure-light.css
+  lumen-azure-dark.css
+  lumen-forest-light.css
+  lumen-forest-dark.css
+  lumen-series/
     _base.css
 ```
 
-说明：Typora 需要在主题文件夹根目录识别主题入口 CSS，因此 `azure-light.css` 和 `azure-dark.css` 仍放在根目录；共享基础样式统一收纳在 `azure-series/` 文件夹中，便于和其他主题文件区分管理。
-
-## 文件说明
+## 文件结构
 
 ```text
 src/
-  azure-light.css          Azure Light 主题入口与浅色模式变量
-  azure-dark.css           Azure Dark 主题入口、深色模式变量与代码高亮
-  azure-series/
-    _base.css              通用布局、排版、组件、侧边栏、表格、PDF 导出样式
+  lumen-azure-light.css       Azure 浅色语义令牌
+  lumen-azure-dark.css        Azure 深色语义令牌与代码高亮
+  lumen-forest-light.css      Forest 浅色语义令牌
+  lumen-forest-dark.css       Forest 深色语义令牌与代码高亮
+  lumen-series/
+    _base.css                 共享排版、组件、Typora UI 与打印样式
 
-assets/
-  preview/
-    azure-series-poster.png  README 顶部主题海报
+scripts/
+  validate-theme.ps1          主题结构与令牌静态验证
 
-docs/
-  Typora 自定义主题详尽整理清单.md
-  Typora_Theme_Development_Guide.md
-
-Theme_Showcase.md
-  用于导出主题展示素材，便于制作 README 海报或发布页配图
-
-Theme_Test_Kitchen_Sink.md
-  用于测试标题、列表、引用、代码、表格、公式、Mermaid、图片等主题效果
+assets/preview/
+  legacy-azure-series-poster.png  改版前的历史海报
 ```
-
-## 展示与测试文档
-
-仓库提供两份 Markdown 文档用于不同目的：
-
-- `Theme_Showcase.md`：精简展示文档，集中呈现文档元信息、标题、目录、引用块、代码块、任务列表、表格、图片和 Mermaid 图，适合导出后制作主题海报。
-- `Theme_Test_Kitchen_Sink.md`：完整测试文档，覆盖更多 Markdown 元素，用于检查主题在不同内容类型下的稳定性。
 
 ## 开发与验证
 
-修改主题后建议进行以下检查：
+```powershell
+pwsh -NoProfile -File scripts/validate-theme.ps1
+```
 
-- 确认 `azure-light.css` 和 `azure-dark.css` 首行仍为 `@import "azure-series/_base.css";`。
-- 使用 `Theme_Test_Kitchen_Sink.md` 检查常见 Markdown 元素。
-- 在 Typora 中分别预览 Azure Light 与 Azure Dark。
-- 导出 PDF，重点检查 A4 页边距、表格密度、代码块高度、引用块留白和分页断裂。
+没有 `pwsh` 时，可在 Windows PowerShell 中运行 `.\scripts\validate-theme.ps1`。
 
-为希望 Typora 不只是纯文本编辑器，而更像精致写作空间的人设计。
+- 使用 `Theme_Test_Kitchen_Sink.md` 分别预览四款主题。
+- 检查 1080p、高 DPI 和窄窗口布局。
+- 检查链接、选区、光标、悬停、焦点和侧边栏选中态。
+- 检查表格、长链接、长代码、公式和 Mermaid。
+- 分别导出 A4 PDF，检查分页、字体替换、表格换行和代码块拆分。
+
+## 后续方向
+
+Azure 与 Forest 稳定后，Lumen Graphite 将用于验证语义令牌能否低成本扩展到近乎无彩色的专业主题。Lumen Burgundy 是更偏编辑与文学气质的远期候选，不属于当前版本范围。
+
+## License
+
+[MIT](LICENSE)
