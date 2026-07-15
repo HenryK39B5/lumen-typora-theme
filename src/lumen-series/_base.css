@@ -107,6 +107,11 @@ body {
     color: var(--color-text);
 }
 
+#top-titlebar,
+#top-titlebar * {
+    color: var(--color-text) !important;
+}
+
 #typora-sidebar .file-node-content,
 #typora-sidebar .file-node-title,
 #typora-sidebar .file-node-icon,
@@ -590,8 +595,9 @@ h3 {
     align-items: center;
 }
 
-/* H3 prefix keeps the technical identity without a filled badge. */
-h3::before {
+/* H3 keeps the same prefix while Typora toggles its editing focus class. */
+#write h3::before,
+#write h3.md-focus::before {
     content: "//";
     font-family: var(--font-code);
     font-weight: 800;
@@ -603,6 +609,14 @@ h3::before {
     font-size: 0.68em;
     letter-spacing: 0;
     vertical-align: middle;
+}
+
+/* Suppress Typora's editing-only h4/h5/h6 labels to prevent layout shifts. */
+#write h4.md-focus::before,
+#write h5.md-focus::before,
+#write h6.md-focus::before {
+    content: none !important;
+    display: none !important;
 }
 
 /* H4: 更小的标题 */

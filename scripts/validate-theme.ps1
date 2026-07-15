@@ -60,10 +60,13 @@ if (-not (Test-Path $basePath)) {
     foreach ($requiredPattern in @(
         '\.CodeMirror-focused \.CodeMirror-activeline-background',
         '#typora-sidebar\s+\.file-node-content',
+        '#top-titlebar[\s\S]{0,180}color:\s*var\(--color-text\)',
         '\.file-tree-node\.active\s*>\s*\.file-node-background',
         '#write \.md-task-list-item input\[type="checkbox"\][\s\S]{0,700}background-color:\s*transparent\s*!important',
         'svg\[id\^="mermaid"\]\s+text',
         'svg\[id\^="mermaid"\]\s+foreignObject\s*\{[\s\S]{0,120}isolation:\s*isolate',
+        '#write h3\.md-focus::before[\s\S]{0,260}content:\s*"//"',
+        '#write h4\.md-focus::before[\s\S]{0,220}display:\s*none\s*!important',
         'print-color-adjust:\s*economy'
     )) {
         if ($base -notmatch $requiredPattern) {
