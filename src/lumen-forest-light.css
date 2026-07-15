@@ -17,6 +17,9 @@
     --color-focus: #147d6a;
     --shadow-subtle: 0 2px 8px rgba(24, 70, 48, 0.05);
     --shadow-elevated: 0 10px 28px rgba(24, 70, 48, 0.11);
+    --print-accent: #2f7d57;
+    --print-accent-strong: #1d6144;
+    --print-accent-soft: #eaf5ef;
 
     --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
     --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -43,6 +46,7 @@
     --component-mermaid-grid: #c7d9cf;
     --component-mermaid-task: #6ea487;
     --component-mermaid-task-border: #2f7d57;
+    --component-mermaid-label-bg: #ffffff;
 
     --syntax-keyword: #75449a;
     --syntax-operator: #17786e;

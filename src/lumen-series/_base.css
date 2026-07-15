@@ -104,6 +104,27 @@ body {
     font-family: var(--font-ui);
     font-size: 0.9rem;
     padding-top: 10px; /* 顶部留白 */
+    color: var(--color-text);
+}
+
+#typora-sidebar .file-node-content,
+#typora-sidebar .file-node-title,
+#typora-sidebar .file-node-icon,
+#typora-sidebar .file-list-item,
+#typora-sidebar .file-list-item-file-name,
+#typora-sidebar .file-list-item-path,
+#typora-sidebar .file-list-item-time {
+    color: var(--color-text) !important;
+}
+
+.file-tree-node > .file-node-background,
+.file-tree-node.active > .file-node-background {
+    background: transparent !important;
+}
+
+#typora-sidebar .file-list-item.active {
+    background: var(--color-accent-soft) !important;
+    color: var(--component-sidebar-active-text) !important;
 }
 
 /* 1. 文件树连接线 (Guide Lines) - 类似 VS Code */
@@ -136,12 +157,17 @@ body {
 /* 选中 (Active) */
 .file-tree-node.active > .file-node-content {
     background-color: var(--color-surface-muted);
-    color: var(--color-accent);
+    color: var(--component-sidebar-active-text) !important;
     font-weight: 600;
     /* 移除旧的左边框，改用左侧小圆点指示器 */
     border-left: none;
     box-shadow: none;
     position: relative;
+}
+
+.file-tree-node.active > .file-node-content .file-node-title,
+.file-tree-node.active > .file-node-content .file-node-icon {
+    color: var(--component-sidebar-active-text) !important;
 }
 
 /* 选中时的左侧指示点 (Dot Indicator) */
@@ -686,15 +712,37 @@ code {
 }
 
 .CodeMirror-activeline-background {
+    background: transparent !important;
+}
+
+.CodeMirror-focused .CodeMirror-activeline-background {
     background: var(--color-accent-soft) !important;
 }
 
 /* Mermaid roles preserve diagram hierarchy in both light and dark modes. */
 .mermaid text,
+.mermaid .titleText,
+.mermaid .sectionTitle,
+.mermaid .taskText,
+.mermaid .taskTextOutsideLeft,
+.mermaid .taskTextOutsideRight,
 .mermaid .label text,
-.mermaid foreignObject div {
+.mermaid .edgeLabel,
+.mermaid .label,
+.mermaid foreignObject div,
+svg[id^="mermaid"] text,
+svg[id^="mermaid"] foreignObject div {
     fill: var(--component-mermaid-text) !important;
     color: var(--component-mermaid-text) !important;
+    stroke: none !important;
+}
+
+.mermaid .edgeLabel rect,
+.mermaid .labelBkg,
+svg[id^="mermaid"] .edgeLabel rect,
+svg[id^="mermaid"] .labelBkg {
+    fill: var(--component-mermaid-label-bg) !important;
+    background: var(--component-mermaid-label-bg) !important;
 }
 
 .mermaid .grid .tick line {
@@ -776,10 +824,9 @@ strong, b {
 }
 
 /* ==========================================================================
-   Checkbox (任务列表) - SVG 背景图方案 (终极稳定版)
+   Task checkbox: transparent circular control using the active palette.
    ========================================================================== */
 
-/* 1. 复位 Input */
 #write .md-task-list-item input[type="checkbox"] {
     -webkit-appearance: none;
     appearance: none;
@@ -791,48 +838,34 @@ strong, b {
     left: -2px;  /* 水平微调 */
     margin: 0;
     z-index: 10;
-
-    /* 核心：使用 SVG 背景图 */
+    border: 2px solid var(--color-text-muted);
+    border-radius: 50%;
+    background-color: transparent !important;
+    background-image: none;
     background-repeat: no-repeat;
     background-position: center;
-    background-size: contain;
-
-    /* 默认状态：空心圆 (灰色) */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E");
-    transition: all 0.2s ease;
+    background-size: 72% 72%;
+    box-shadow: none !important;
+    transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
-/* 2. 悬停状态：加深颜色 */
 #write .md-task-list-item input[type="checkbox"]:hover {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007aff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E");
+    border-color: var(--color-accent-interactive);
 }
 
-/* 3. 选中状态：实心蓝圆 + 白钩 */
 #write .md-task-list-item input[type="checkbox"]:checked {
-    /* 换成实心带钩的 SVG */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007aff' stroke='none'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 12l3 3 5-5' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    transform: scale(1.05); /* 微微放大 */
+    border-color: var(--color-accent-interactive);
+    background-color: var(--color-accent-interactive) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7 12.5l3.2 3.2L17 8.8' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    transform: scale(1.03);
 }
 
-/* 4. 深色模式适配 (需要换成浅色边框的 SVG) */
-[class*="dark"] #write .md-task-list-item input[type="checkbox"] {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E");
-}
-[class*="dark"] #write .md-task-list-item input[type="checkbox"]:hover {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d8aff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E");
-}
-[class*="dark"] #write .md-task-list-item input[type="checkbox"]:checked {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235d8aff' stroke='none'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 12l3 3 5-5' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* 5. 移除之前可能残留的伪元素干扰 */
 #write .md-task-list-item input[type="checkbox"]::before,
 #write .md-task-list-item input[type="checkbox"]::after {
     display: none !important;
     content: none !important;
 }
 
-/* 6. 任务文字样式 */
 .md-task-list-item.task-list-done {
     text-decoration: line-through;
     color: var(--color-text-muted);
@@ -862,10 +895,10 @@ strong, b {
         --color-text: #111111;
         --color-text-muted: #555555;
         --color-heading: #111111;
-        --color-accent: #777777;
-        --color-accent-strong: #222222;
-        --color-accent-interactive: #333333;
-        --color-accent-soft: #eeeeee;
+        --color-accent: var(--print-accent);
+        --color-accent-strong: var(--print-accent-strong);
+        --color-accent-interactive: var(--print-accent);
+        --color-accent-soft: var(--print-accent-soft);
         --color-border: #d5d5d5;
         --component-blockquote-bg: #f7f7f7;
         --component-blockquote-text: #333333;
@@ -1012,7 +1045,7 @@ strong, b {
         padding: 0.55rem 0.75rem;
         background: #f7f7f7 !important;
         border-color: #d5d5d5 !important;
-        border-left-color: #777777 !important;
+        border-left-color: var(--print-accent) !important;
         color: #333333 !important;
         border-radius: 5px;
         box-shadow: none;
@@ -1143,10 +1176,45 @@ strong, b {
         color: #222222 !important;
     }
 
+    .mermaid,
+    svg[id^="mermaid"] {
+        background: #ffffff !important;
+        color: #222222 !important;
+    }
+
+    .mermaid foreignObject,
+    svg[id^="mermaid"] foreignObject {
+        isolation: isolate;
+    }
+
+    .mermaid text,
+    .mermaid .label text,
+    .mermaid .edgeLabel,
+    .mermaid foreignObject div,
+    svg[id^="mermaid"] text,
+    svg[id^="mermaid"] foreignObject div {
+        fill: #222222 !important;
+        color: #222222 !important;
+    }
+
+    .mermaid .edgeLabel rect,
+    .mermaid .labelBkg,
+    svg[id^="mermaid"] .edgeLabel rect,
+    svg[id^="mermaid"] .labelBkg {
+        fill: #ffffff !important;
+        background: #ffffff !important;
+    }
+
+    .mermaid .task,
+    svg[id^="mermaid"] .task {
+        fill: var(--print-accent-soft) !important;
+        stroke: var(--print-accent) !important;
+    }
+
     #write pre.md-meta-block {
         font-size: 0.78rem;
         line-height: 1.38;
-        border-left-color: #777777 !important;
+        border-left-color: var(--print-accent) !important;
     }
 
     #write pre.md-meta-block,

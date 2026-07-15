@@ -14,6 +14,8 @@ $requiredTokens = @(
     '--color-accent', '--color-accent-strong', '--color-accent-interactive',
     '--color-accent-soft', '--color-border', '--color-selection',
     '--color-focus', '--shadow-subtle', '--shadow-elevated',
+    '--print-accent', '--print-accent-strong', '--print-accent-soft',
+    '--component-mermaid-label-bg',
     '--font-reading', '--font-ui', '--font-code'
 )
 $failures = [System.Collections.Generic.List[string]]::new()
@@ -49,6 +51,28 @@ if (-not (Test-Path $basePath)) {
     foreach ($font in @('var(--font-reading)', 'var(--font-ui)', 'var(--font-code)')) {
         if ($base -notmatch [regex]::Escape($font)) {
             $failures.Add("Shared base does not use $font")
+        }
+    }
+
+    if ($base -match '(?ms)^\.CodeMirror-activeline-background\s*\{[^}]*var\(--color-accent-soft\)') {
+        $failures.Add('CodeMirror active-line rule is not focus-scoped')
+    }
+    foreach ($requiredPattern in @(
+        '\.CodeMirror-focused \.CodeMirror-activeline-background',
+        '#typora-sidebar\s+\.file-node-content',
+        '\.file-tree-node\.active\s*>\s*\.file-node-background',
+        '#write \.md-task-list-item input\[type="checkbox"\][\s\S]{0,700}background-color:\s*transparent\s*!important',
+        'svg\[id\^="mermaid"\]\s+text',
+        'svg\[id\^="mermaid"\]\s+foreignObject\s*\{[\s\S]{0,120}isolation:\s*isolate',
+        'print-color-adjust:\s*economy'
+    )) {
+        if ($base -notmatch $requiredPattern) {
+            $failures.Add("Missing regression rule: $requiredPattern")
+        }
+    }
+    foreach ($literal in @('#007aff', '#5d8aff', '#777', '%23007aff', '%235d8aff', '%23777')) {
+        if ($base -match [regex]::Escape($literal)) {
+            $failures.Add("Legacy UI literal remains in shared base: $literal")
         }
     }
 }
