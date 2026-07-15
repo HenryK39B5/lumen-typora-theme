@@ -72,7 +72,11 @@ if (-not (Test-Path $basePath)) {
         '#write h4\.md-focus::before[\s\S]{0,220}display:\s*none\s*!important',
         '--component-inline-code-bg:\s*var\(--print-inline-code-bg\)',
         'body\s*>\s*header[\s\S]{0,300}background:\s*#ffffff\s*!important',
-        'print-color-adjust:\s*economy'
+        'print-color-adjust:\s*economy',
+        '\.ty-preferences\s*\{[\s\S]{0,420}--component-preferences-bg:\s*#ffffff',
+        '\.ty-preferences[\s\S]{0,1800}\.megamenu-menu-panel\s+h1',
+        '\.ty-preferences[\s\S]{0,2600}\.nav-group-item\.active[\s\S]{0,320}var\(--print-accent-strong\)',
+        '\.ty-preferences[\s\S]{0,3200}\.preference-item-hint[\s\S]{0,180}var\(--component-preferences-text-muted\)'
     )) {
         if ($base -notmatch $requiredPattern) {
             $failures.Add("Missing regression rule: $requiredPattern")
@@ -82,6 +86,17 @@ if (-not (Test-Path $basePath)) {
         if ($base -match [regex]::Escape($literal)) {
             $failures.Add("Legacy UI literal remains in shared base: $literal")
         }
+    }
+}
+
+$readmePath = Join-Path $root 'README.md'
+$readme = Get-Content -Raw $readmePath
+foreach ($requiredPattern in @(
+    'Dark[^\r\n]{0,220}Header and Footer',
+    'Lumen Azure Light[^\r\n]{0,100}Lumen Forest Light'
+)) {
+    if ($readme -notmatch $requiredPattern) {
+        $failures.Add("Missing README export guidance: $requiredPattern")
     }
 }
 

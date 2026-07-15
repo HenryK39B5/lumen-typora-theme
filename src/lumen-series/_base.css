@@ -264,6 +264,105 @@ body {
     word-break: normal;
 }
 
+/* Preferences is a Typora-owned light UI surface, independent of editor mode. */
+.ty-preferences {
+    --component-preferences-bg: #ffffff;
+    --component-preferences-surface: #f5f7f8;
+    --component-preferences-text: #263238;
+    --component-preferences-text-muted: #66737d;
+    --component-preferences-border: #d8e0e5;
+    color: var(--component-preferences-text) !important;
+    background: var(--component-preferences-bg) !important;
+    font-family: var(--font-ui);
+}
+
+.ty-preferences .window-header,
+.ty-preferences .megamenu-menu-header,
+.ty-preferences .megamenu-menu,
+.ty-preferences .megamenu-content,
+.ty-preferences #megamenu-content,
+.ty-preferences .megamenu-menu-panel {
+    color: var(--component-preferences-text) !important;
+    background: var(--component-preferences-bg) !important;
+    background-image: none !important;
+}
+
+.ty-preferences .window-header,
+.ty-preferences .megamenu-menu-header {
+    border-color: var(--component-preferences-border) !important;
+    box-shadow: none !important;
+}
+
+.ty-preferences .window-title,
+.ty-preferences #megamenu-menu-header-title,
+.ty-preferences #megamenu-back-btn,
+.ty-preferences .megamenu-menu-header-title-back,
+.ty-preferences .megamenu-menu-header-title-menu,
+.ty-preferences .megamenu-menu-panel h1,
+.ty-preferences .megamenu-menu-panel h2 {
+    color: var(--component-preferences-text) !important;
+}
+
+.ty-preferences .megamenu-menu-panel h1,
+.ty-preferences .megamenu-menu-panel h2 {
+    border: 0 !important;
+    padding-bottom: 0;
+    font-family: var(--font-ui);
+}
+
+.ty-preferences .megamenu-menu-panel h1::after,
+.ty-preferences .megamenu-menu-panel h2::after {
+    display: none !important;
+    content: none !important;
+}
+
+.ty-preferences .nav-group-item,
+.ty-preferences .megamenu-menu-list a,
+.ty-preferences .control-label,
+.ty-preferences label,
+.ty-preferences .preference-item {
+    color: var(--component-preferences-text) !important;
+}
+
+.ty-preferences .nav-group-item:hover,
+.ty-preferences .megamenu-menu-list a:hover {
+    background: var(--component-preferences-surface) !important;
+    color: var(--print-accent-strong) !important;
+}
+
+.ty-preferences .nav-group-item.active,
+.ty-preferences .megamenu-menu-list a.active {
+    background: var(--print-accent-soft) !important;
+    color: var(--print-accent-strong) !important;
+    box-shadow: inset 3px 0 0 var(--print-accent);
+}
+
+.ty-preferences .preference-item-hint,
+.ty-preferences .text-muted,
+.ty-preferences .help-block {
+    color: var(--component-preferences-text-muted) !important;
+}
+
+.ty-preferences input:not([type="checkbox"]):not([type="radio"]),
+.ty-preferences select,
+.ty-preferences textarea,
+.ty-preferences .btn-default {
+    color: var(--component-preferences-text) !important;
+    background: var(--component-preferences-bg) !important;
+    border-color: var(--component-preferences-border) !important;
+}
+
+.ty-preferences input:focus,
+.ty-preferences select:focus,
+.ty-preferences textarea:focus {
+    border-color: var(--print-accent) !important;
+    box-shadow: 0 0 0 2px var(--print-accent-soft) !important;
+}
+
+.ty-preferences a {
+    color: var(--print-accent-strong);
+}
+
 /* ==========================================================================
    TOC (文内目录) - 卡片式导航优化
    ========================================================================== */
