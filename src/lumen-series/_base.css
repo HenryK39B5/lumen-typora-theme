@@ -316,6 +316,48 @@ body {
     content: none !important;
 }
 
+.ty-preferences h1,
+.ty-preferences h2,
+.ty-preferences h3,
+.ty-preferences h4,
+.ty-preferences h5,
+.ty-preferences h6 {
+    color: var(--component-preferences-text) !important;
+    border: 0 !important;
+    background: none !important;
+    font-family: var(--font-ui);
+    letter-spacing: 0;
+}
+
+.ty-preferences h1::before,
+.ty-preferences h1::after,
+.ty-preferences h2::before,
+.ty-preferences h2::after,
+.ty-preferences h3::before,
+.ty-preferences h3::after,
+.ty-preferences h4::before,
+.ty-preferences h4::after,
+.ty-preferences h5::before,
+.ty-preferences h5::after,
+.ty-preferences h6::before,
+.ty-preferences h6::after {
+    display: none !important;
+    content: none !important;
+}
+
+.ty-preferences .input-group-header,
+.ty-preferences .input-group-header-title,
+.ty-preferences .window-header h2 {
+    color: var(--component-preferences-text) !important;
+}
+
+.ty-preferences .input-group-header-hint,
+.ty-preferences .panel-content-hint,
+.ty-preferences .inline-hint,
+.ty-preferences .label-hint {
+    color: var(--component-preferences-text-muted) !important;
+}
+
 .ty-preferences .nav-group-item,
 .ty-preferences .megamenu-menu-list a,
 .ty-preferences .control-label,
@@ -1011,7 +1053,15 @@ strong, b {
 }
 
 @media print {
-    body {
+    html:root {
+        color-scheme: light;
+        --bg-color: #ffffff;
+        --text-color: #111111;
+        --side-bar-bg-color: #ffffff;
+        --active-file-bg-color: #f7f7f7;
+        --active-file-text-color: #111111;
+        --item-hover-bg-color: #f7f7f7;
+        --item-hover-text-color: #111111;
         --color-bg: #ffffff;
         --color-surface: #ffffff;
         --color-surface-muted: #f7f7f7;
@@ -1023,6 +1073,10 @@ strong, b {
         --color-accent-interactive: var(--print-accent);
         --color-accent-soft: var(--print-accent-soft);
         --color-border: #d5d5d5;
+        --color-selection: var(--print-accent-soft);
+        --color-focus: var(--print-accent);
+        --shadow-subtle: none;
+        --shadow-elevated: none;
         --component-blockquote-bg: #f7f7f7;
         --component-blockquote-text: #333333;
         --component-blockquote-border: #d5d5d5;
@@ -1033,9 +1087,29 @@ strong, b {
         --component-table-header-bg: #eeeeee;
         --component-table-header-text: #222222;
         --component-table-stripe-bg: #f8f8f8;
+        --component-sidebar-bg: #ffffff;
+        --component-sidebar-active-text: var(--print-accent-strong);
         --component-toc-bg: #f7f7f7;
         --component-meta-bg: #f7f7f7;
         --component-meta-text: #222222;
+        --component-scrollbar-thumb: #c8c8c8;
+        --component-marker: var(--print-accent);
+        --component-mermaid-text: #222222;
+        --component-mermaid-grid: #c8c8c8;
+        --component-mermaid-task: var(--print-accent-soft);
+        --component-mermaid-task-border: var(--print-accent);
+        --component-mermaid-label-bg: #ffffff;
+        --syntax-keyword: #7b3fa1;
+        --syntax-operator: #187989;
+        --syntax-variable: #b13c49;
+        --syntax-variable-muted: #4e5968;
+        --syntax-type: #8a6518;
+        --syntax-number: #9a591f;
+        --syntax-function: #175da9;
+        --syntax-string: #397a32;
+        --syntax-comment: #6e7781;
+        --syntax-tag: #a93f4b;
+        --syntax-property: #175da9;
     }
 
     html {
@@ -1049,17 +1123,6 @@ strong, b {
         max-width: none !important;
         -webkit-print-color-adjust: economy;
         print-color-adjust: economy;
-    }
-
-    body > header,
-    body > footer,
-    header,
-    footer,
-    .ty-footer {
-        background: #ffffff !important;
-        color: #333333 !important;
-        border-color: #d5d5d5 !important;
-        box-shadow: none !important;
     }
 
     html,

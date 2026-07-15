@@ -71,20 +71,74 @@ if (-not (Test-Path $basePath)) {
         '#write h3\.md-focus::before[\s\S]{0,700}border:\s*0\s*!important',
         '#write h4\.md-focus::before[\s\S]{0,220}display:\s*none\s*!important',
         '--component-inline-code-bg:\s*var\(--print-inline-code-bg\)',
-        'body\s*>\s*header[\s\S]{0,300}background:\s*#ffffff\s*!important',
         'print-color-adjust:\s*economy',
         '\.ty-preferences\s*\{[\s\S]{0,420}--component-preferences-bg:\s*#ffffff',
         '\.ty-preferences[\s\S]{0,1800}\.megamenu-menu-panel\s+h1',
         '\.ty-preferences[\s\S]{0,2600}\.nav-group-item\.active[\s\S]{0,320}var\(--print-accent-strong\)',
-        '\.ty-preferences[\s\S]{0,3200}\.preference-item-hint[\s\S]{0,180}var\(--component-preferences-text-muted\)'
+        '\.ty-preferences[\s\S]{0,3200}\.preference-item-hint[\s\S]{0,180}var\(--component-preferences-text-muted\)',
+        '\.ty-preferences\s+h1,[\s\S]{0,320}\.ty-preferences\s+h6\s*\{[\s\S]{0,220}color:\s*var\(--component-preferences-text\)\s*!important',
+        '\.ty-preferences\s+\.input-group-header[\s\S]{0,260}var\(--component-preferences-text\)',
+        '\.ty-preferences\s+\.input-group-header-hint[\s\S]{0,360}var\(--component-preferences-text-muted\)',
+        '@media\s+print\s*\{\s*html:root\s*\{',
+        'color-scheme:\s*light',
+        '--bg-color:\s*#ffffff',
+        '--text-color:\s*#111111',
+        '--color-bg:\s*#ffffff',
+        '--syntax-keyword:\s*#7b3fa1',
+        '--syntax-comment:\s*#6e7781'
     )) {
         if ($base -notmatch $requiredPattern) {
             $failures.Add("Missing regression rule: $requiredPattern")
         }
     }
+
+    if ($base -match '(?s)@media\s+print\s*\{.*body\s*>\s*header') {
+        $failures.Add(
+            'Print CSS must not claim control of Typora native PDF headers or footers'
+        )
+    }
     foreach ($literal in @('#007aff', '#5d8aff', '#777', '%23007aff', '%235d8aff', '%23777')) {
         if ($base -match [regex]::Escape($literal)) {
             $failures.Add("Legacy UI literal remains in shared base: $literal")
+        }
+    }
+
+    $printRootMatch = [regex]::Match(
+        $base,
+        '(?s)@media\s+print\s*\{\s*html:root\s*\{(?<tokens>.*?)\n\s*\}'
+    )
+    $printRootTokens = @{}
+    [regex]::Matches(
+        $printRootMatch.Groups['tokens'].Value,
+        '(?m)^\s*(--[\w-]+)\s*:\s*([^;]+);'
+    ) | ForEach-Object {
+        $printRootTokens[$_.Groups[1].Value] = $_.Groups[2].Value.Trim()
+    }
+
+    foreach ($family in @('azure', 'forest')) {
+        $pairTokens = @()
+        foreach ($mode in @('light', 'dark')) {
+            $entryPath = Join-Path $src "lumen-$family-$mode.css"
+            $entryContent = Get-Content -Raw $entryPath
+            $tokenMap = @{}
+            [regex]::Matches(
+                $entryContent,
+                '(?m)^\s*(--[\w-]+)\s*:\s*([^;]+);'
+            ) | ForEach-Object {
+                $tokenMap[$_.Groups[1].Value] = $_.Groups[2].Value.Trim()
+            }
+            $pairTokens += ,$tokenMap
+        }
+
+        foreach ($token in $pairTokens[0].Keys) {
+            if (
+                $pairTokens[0][$token] -ne $pairTokens[1][$token] -and
+                -not $printRootTokens.ContainsKey($token)
+            ) {
+                $failures.Add(
+                    "Print root does not normalize $family token: $token"
+                )
+            }
         }
     }
 }
@@ -92,11 +146,28 @@ if (-not (Test-Path $basePath)) {
 $readmePath = Join-Path $root 'README.md'
 $readme = Get-Content -Raw $readmePath
 foreach ($requiredPattern in @(
-    'Dark[^\r\n]{0,220}Header and Footer',
-    'Lumen Azure Light[^\r\n]{0,100}Lumen Forest Light'
+    'PDF - Lumen Azure[^\r\n]{0,160}Lumen Azure Light',
+    'PDF - Lumen Forest[^\r\n]{0,160}Lumen Forest Light',
+    'Current Theme'
 )) {
     if ($readme -notmatch $requiredPattern) {
         $failures.Add("Missing README export guidance: $requiredPattern")
+    }
+}
+
+$agentsPath = Join-Path $root 'AGENTS.md'
+if (-not (Test-Path $agentsPath)) {
+    $failures.Add('Missing repository workflow: AGENTS.md')
+} else {
+    $agents = Get-Content -Raw $agentsPath
+    foreach ($requiredPattern in @(
+        'must remain uncommitted',
+        'explicitly approves committing',
+        'Do not amend, squash, rebase'
+    )) {
+        if ($agents -notmatch $requiredPattern) {
+            $failures.Add("Missing AGENTS workflow rule: $requiredPattern")
+        }
     }
 }
 

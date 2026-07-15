@@ -39,7 +39,23 @@ Lumen Series 是一套面向长文写作、技术文档和 PDF 导出的 Typora 
 
 打印样式使用白色页面和紧凑的 A4 排版，即使从 Dark 主题导出，正文也会转换为低耗墨的浅色纸张版式。Azure 与 Forest 会分别保留蓝色和绿色的标题线、状态与图表强调色；行内代码继续使用对应的浅蓝或浅绿标签样式；表格、代码块、引用和分页使用更适合纸面阅读的独立规则。
 
-Typora 生成的 PDF 页眉页脚位于主题 CSS 无法稳定控制的导出模板中。从 Dark 主题导出时，它们可能继续使用深色背景；请在 PDF 导出选项中关闭页眉页脚（Header and Footer），以保持整页白底。进行实体打印时，推荐先切换到对应的 Lumen Azure Light 或 Lumen Forest Light，再执行导出或打印。
+Typora 的原生 PDF 页眉页脚位于主题 CSS 之外。从 Dark 主题以 `Current Theme` 导出时，正文可以转换为浅色，但页眉页脚仍可能沿用暗色页面背景。根据 [Typora 官方导出说明](https://support.typoraio.cn/Export/#pdf)，Windows 和 Linux 的 PDF 导出应使用 Light 主题；推荐为 Lumen 创建一次独立预设，之后无需切换编辑主题。
+
+| PDF 预设名称 | Theme | 适用主题 |
+| --- | --- | --- |
+| `PDF - Lumen Azure` | `Lumen Azure Light` | Lumen Azure Light / Dark |
+| `PDF - Lumen Forest` | `Lumen Forest Light` | Lumen Forest Light / Dark |
+
+一次性配置方法：
+
+1. 按 `Ctrl + ,` 打开偏好设置，进入 `导出`。
+2. 点击左侧列表底部的 `+`，选择 `PDF (Typora / WebKit)`。
+3. 使用铅笔按钮将新项目重命名为 `PDF - Lumen Azure` 或 `PDF - Lumen Forest`。
+4. 在右侧 `Theme` 中选择同色系的 Light 主题。
+5. 按需设置 A4、边距、标题页眉和页码页脚；这些选项在每个预设中独立保存。
+6. 此后从 `文件` -> `导出` 直接选择对应的 Lumen PDF 预设。
+
+Typora 目前不能根据正在使用的主题自动选择导出预设。使用其他主题时，请继续使用内置 `PDF` 项并保留 `Current Theme`；只使用一种 Lumen 配色的用户也只需创建对应的一个预设。
 
 ## 字体
 
