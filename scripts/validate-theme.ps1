@@ -144,7 +144,22 @@ if (-not (Test-Path $basePath)) {
 }
 
 $readmePath = Join-Path $root 'README.md'
-$readme = Get-Content -Raw $readmePath
+$readmeZhPath = Join-Path $root 'README.zh-CN.md'
+$posterEnPath = Join-Path $root 'assets/preview/lumen-series-poster-en.png'
+$posterZhPath = Join-Path $root 'assets/preview/lumen-series-poster-zh-cn.png'
+$legacyPosterPath = Join-Path $root 'assets/preview/legacy-azure-series-poster.png'
+
+foreach ($requiredFile in @($readmePath, $readmeZhPath, $posterEnPath, $posterZhPath)) {
+    if (-not (Test-Path $requiredFile)) {
+        $failures.Add("Missing release file: $($requiredFile.Substring($root.Length + 1))")
+    }
+}
+if (Test-Path $legacyPosterPath) {
+    $failures.Add('Legacy poster remains: assets/preview/legacy-azure-series-poster.png')
+}
+
+$readme = if (Test-Path $readmePath) { Get-Content -Raw $readmePath } else { '' }
+$readmeZh = if (Test-Path $readmeZhPath) { Get-Content -Raw $readmeZhPath } else { '' }
 foreach ($requiredPattern in @(
     'PDF - Lumen Azure[^\r\n]{0,160}Lumen Azure Light',
     'PDF - Lumen Forest[^\r\n]{0,160}Lumen Forest Light',
@@ -152,6 +167,19 @@ foreach ($requiredPattern in @(
 )) {
     if ($readme -notmatch $requiredPattern) {
         $failures.Add("Missing README export guidance: $requiredPattern")
+    }
+}
+
+foreach ($contract in @(
+    @($readme, 'README.md', 'README\.zh-CN\.md'),
+    @($readme, 'README.md', 'assets/preview/lumen-series-poster-en\.png'),
+    @($readmeZh, 'README.zh-CN.md', 'README\.md'),
+    @($readmeZh, 'README.zh-CN.md', 'assets/preview/lumen-series-poster-zh-cn\.png'),
+    @($readmeZh, 'README.zh-CN.md', 'PDF - Lumen Azure'),
+    @($readmeZh, 'README.zh-CN.md', 'PDF - Lumen Forest')
+)) {
+    if ($contract[0] -notmatch $contract[2]) {
+        $failures.Add("Missing bilingual release reference in $($contract[1]): $($contract[2])")
     }
 }
 

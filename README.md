@@ -1,81 +1,83 @@
-# Lumen Series：清晰、安静的 Typora 写作主题
+# Lumen Series: A Clear, Quiet Typora Theme
 
-Lumen Series 是一套面向长文写作、技术文档和 PDF 导出的 Typora 主题。它保留衬线正文与现代应用界面的组合，用更克制的圆角、边框和强调色建立层级，让内容始终处于视觉中心。
+**English** | [简体中文](README.zh-CN.md)
 
-| 配色 | Light | Dark | 气质 |
+![Lumen Series for Typora](assets/preview/lumen-series-poster-en.png)
+
+Lumen Series is a Typora theme family for long-form writing, technical documentation, and reliable PDF export. It combines serif reading typography with a modern application interface, using restrained radii, borders, and accent colors so the content remains the visual center.
+
+| Palette | Light | Dark | Character |
 | --- | --- | --- | --- |
-| Azure | Lumen Azure Light | Lumen Azure Dark | 清透、理性、现代 |
-| Forest | Lumen Forest Light | Lumen Forest Dark | 沉静、自然、舒适 |
+| Azure | Lumen Azure Light | Lumen Azure Dark | Clear, rational, modern |
+| Forest | Lumen Forest Light | Lumen Forest Dark | Quiet, natural, comfortable |
 
-> Lumen 的新版四主题海报将在后续单独制作。仓库中的 legacy 海报仅用于保留改版前的历史展示，不代表当前最终效果。
+## Design Principles
 
-## 设计原则
+- **Content first:** Body text and headings carry the hierarchy; color supports navigation, emphasis, and interaction.
+- **One component language:** Azure and Forest share typography, spacing, radii, and interaction rules.
+- **Restrained modernity:** Quotes, tables of contents, metadata, and code blocks use fine borders and quiet surface colors instead of decorative glow.
+- **Distinct palette identities:** Azure communicates clarity through blue; Forest uses deep emerald and pine teal for a calmer reading experience.
+- **Reliable export:** A4 margins, pagination, tables, code blocks, images, and print colors have dedicated rules.
 
-- **内容优先**：正文和标题承担主要层级，颜色用于导航、强调和交互状态。
-- **统一组件语言**：Azure 与 Forest 共用相同的排版、间距、圆角和交互规则。
-- **克制的现代感**：引用、目录、元信息和代码块以细边框与轻表面色分层，减少装饰光晕和持续阴影。
-- **明确的配色身份**：Azure 使用蓝色表达清晰与理性；Forest 使用深林翡翠表达稳定，以松针青绿提示交互。
-- **可靠导出**：针对 A4 PDF 的边距、分页、表格、代码块和图片进行专门处理。
+## Features
 
-## 主要特性
+### Long-form Typography
 
-### 长文排版
+The content width, paragraph leading, and H1-H6 hierarchy are tuned for desktop reading. Headings retain serif typography while short accent rules and compact `//` markers provide a modern identity.
 
-正文宽度、段落行高和 H1-H6 层级适合桌面阅读。标题继续使用衬线字体，并以短强调线和紧凑的 `//` 标记建立现代辨识度。
+### Quiet Structured Components
 
-### 安静的结构化组件
+Blockquotes use a fine border and a left accent rule. The table of contents and YAML metadata retain clear hierarchy while avoiding oversized radii, strong gradients, and persistent floating shadows.
 
-引用块采用细边框和左侧强调线，不再使用大引号水印。文内目录与 YAML 元信息保留清晰层级，同时减少大圆角、强渐变和浮起阴影。
+### Code And Technical Content
 
-### 代码与技术内容
+Code blocks retain the small red, yellow, and green window controls and use multicolor semantic highlighting. Azure and Forest accents do not replace the distinct colors for strings, keywords, numbers, and other syntax roles. Mermaid text, grids, and task blocks are adjusted separately for light and dark themes.
 
-代码块保留 macOS 窗口控制点，使用多色语义高亮。Azure 与 Forest 的品牌色不会覆盖字符串、关键字、数字等代码语义。Mermaid 在明暗模式下分别处理文字、网格和任务块。
+### Windows-Friendly Defaults
 
-### Windows 与高 DPI
+The themes prioritize common Windows fonts including Segoe UI, Microsoft YaHei, Cascadia Code, and Consolas. The sidebar, outline, editor, and code surfaces each use an appropriate font role. Scrollbars have a wider pointer target, and editor padding tightens in narrower windows.
 
-主题针对 Windows 字体显示、滚动条命中区域、1080p 和高 DPI 阅读进行优化。侧边栏、大纲和编辑区使用各自适合的字体角色。
+## PDF Export
 
-### PDF 导出
+Print styles use a white page and compact A4 layout. Azure and Forest retain their blue or green heading rules, statuses, diagrams, and inline-code labels while tables, code blocks, blockquotes, and pagination follow paper-specific rules.
 
-打印样式使用白色页面和紧凑的 A4 排版，即使从 Dark 主题导出，正文也会转换为低耗墨的浅色纸张版式。Azure 与 Forest 会分别保留蓝色和绿色的标题线、状态与图表强调色；行内代码继续使用对应的浅蓝或浅绿标签样式；表格、代码块、引用和分页使用更适合纸面阅读的独立规则。
+Typora's native PDF header and footer are outside theme CSS. When a Dark theme is exported with `Current Theme`, the document body can be normalized to paper colors, but the native header and footer may still inherit the dark page background. According to [Typora's export documentation](https://support.typoraio.cn/Export/#pdf), Windows and Linux PDF export should use a Light theme. Create the following presets once, then choose them directly from the Export menu without changing the editor theme:
 
-Typora 的原生 PDF 页眉页脚位于主题 CSS 之外。从 Dark 主题以 `Current Theme` 导出时，正文可以转换为浅色，但页眉页脚仍可能沿用暗色页面背景。根据 [Typora 官方导出说明](https://support.typoraio.cn/Export/#pdf)，Windows 和 Linux 的 PDF 导出应使用 Light 主题；推荐为 Lumen 创建一次独立预设，之后无需切换编辑主题。
-
-| PDF 预设名称 | Theme | 适用主题 |
+| PDF preset | Theme | Use with |
 | --- | --- | --- |
 | `PDF - Lumen Azure` | `Lumen Azure Light` | Lumen Azure Light / Dark |
 | `PDF - Lumen Forest` | `Lumen Forest Light` | Lumen Forest Light / Dark |
 
-一次性配置方法：
+One-time setup:
 
-1. 按 `Ctrl + ,` 打开偏好设置，进入 `导出`。
-2. 点击左侧列表底部的 `+`，选择 `PDF (Typora / WebKit)`。
-3. 使用铅笔按钮将新项目重命名为 `PDF - Lumen Azure` 或 `PDF - Lumen Forest`。
-4. 在右侧 `Theme` 中选择同色系的 Light 主题。
-5. 按需设置 A4、边距、标题页眉和页码页脚；这些选项在每个预设中独立保存。
-6. 此后从 `文件` -> `导出` 直接选择对应的 Lumen PDF 预设。
+1. Press `Ctrl + ,` to open Preferences, then select `Export`.
+2. Click `+` at the bottom of the left list and choose `PDF (Typora / WebKit)`.
+3. Use the pencil button to rename the item to `PDF - Lumen Azure` or `PDF - Lumen Forest`.
+4. Under `Theme`, choose the matching Lumen Light theme.
+5. Configure A4, margins, title header, and page-number footer as needed. Each preset stores these options independently.
+6. For later exports, select the matching Lumen preset directly from `File` -> `Export`.
 
-Typora 目前不能根据正在使用的主题自动选择导出预设。使用其他主题时，请继续使用内置 `PDF` 项并保留 `Current Theme`；只使用一种 Lumen 配色的用户也只需创建对应的一个预设。
+Typora cannot automatically choose an export preset from the active editor theme. When using unrelated themes, keep using the built-in `PDF` item with `Current Theme`. Users who use only one Lumen palette need to create only its corresponding preset.
 
-## 字体
+## Fonts
 
-Lumen 不打包字体，而是使用本机已安装字体和完整回退链：
+Lumen does not bundle fonts. It uses locally installed fonts with complete fallback chains:
 
-- 阅读与标题：`Times New Roman`、`Georgia`、楷体系列、`Microsoft YaHei`、`serif`
-- 界面与标签：`Segoe UI`、`Microsoft YaHei`、`sans-serif`
-- 代码：`JetBrains Mono`、`Cascadia Code`、`Fira Code`、`SFMono-Regular`、`Consolas`
+- Reading and headings: `Times New Roman`, `Georgia`, Kai-style Chinese fonts, `Microsoft YaHei`, `serif`
+- Interface and labels: `Segoe UI`, `Microsoft YaHei`, `sans-serif`
+- Code: `JetBrains Mono`, `Cascadia Code`, `Fira Code`, `SFMono-Regular`, `Consolas`
 
-Windows 默认字体已经可以完整使用主题，不要求额外安装。推荐安装 **JetBrains Mono** 以获得预期的代码显示效果；Cascadia Code 和 Fira Code 是合适的替代项。中文正文会根据系统情况回退到楷体或微软雅黑。
+Windows default fonts are sufficient. Installing **JetBrains Mono** is recommended for the intended code appearance; Cascadia Code and Fira Code are suitable alternatives. Chinese body text falls back to a Kai-style font or Microsoft YaHei according to the system.
 
-缺少可选字体不会破坏布局，但会改变局部气质。PDF 导出使用导出设备可用的本机字体；需要跨设备交付时，请检查字体替换后的分页和字宽。
+Missing optional fonts do not break the layout, but they change its character. PDF export uses fonts available on the exporting device, so check pagination and text width when delivering files across devices.
 
-## 安装
+## Installation
 
-1. 下载或克隆本仓库。
-2. 在 Typora 中打开 `文件` -> `偏好设置` -> `外观`。
-3. 点击 `打开主题文件夹`。
-4. 将 `src` 中四个入口文件和 `lumen-series` 文件夹复制到主题文件夹。
-5. 重启 Typora，在 `主题` 菜单中选择需要的 Lumen 主题。
+1. Download or clone this repository.
+2. In Typora, open `File` -> `Preferences` -> `Appearance`.
+3. Click `Open Theme Folder`.
+4. Copy the four entry files and the `lumen-series` folder from `src` into the theme folder.
+5. Restart Typora and choose a Lumen theme from the `Themes` menu.
 
 ```text
 themes/
@@ -87,41 +89,40 @@ themes/
     _base.css
 ```
 
-## 文件结构
+## File Structure
 
 ```text
-src/
-  lumen-azure-light.css       Azure 浅色语义令牌
-  lumen-azure-dark.css        Azure 深色语义令牌与代码高亮
-  lumen-forest-light.css      Forest 浅色语义令牌
-  lumen-forest-dark.css       Forest 深色语义令牌与代码高亮
-  lumen-series/
-    _base.css                 共享排版、组件、Typora UI 与打印样式
-
-scripts/
-  validate-theme.ps1          主题结构与令牌静态验证
-
-assets/preview/
-  legacy-azure-series-poster.png  改版前的历史海报
+src/                              Theme entry points and shared base styles
+scripts/validate-theme.ps1        Theme and release contract validation
+assets/preview/                   English and Chinese 4K posters
+tools/poster/                     Deterministic bilingual poster source and renderer
 ```
 
-## 开发与验证
+Regenerate both posters with:
+
+```powershell
+node tools/poster/render.mjs
+```
+
+The renderer starts a temporary local server, verifies the `3840 x 1920` layout and page boundaries with Playwright, writes both PNG files, and then closes the server.
+
+## Development And Validation
 
 ```powershell
 pwsh -NoProfile -File scripts/validate-theme.ps1
 ```
 
-没有 `pwsh` 时，可在 Windows PowerShell 中运行 `.\scripts\validate-theme.ps1`。
+If `pwsh` is unavailable, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\validate-theme.ps1` in Windows PowerShell.
 
-- 使用 `Theme_Test_Kitchen_Sink.md` 分别预览四款主题。
-- 检查 1080p、高 DPI 和窄窗口布局。
-- 检查链接、选区、光标、悬停、焦点和侧边栏选中态。
-- 检查表格、长链接、长代码、公式和 Mermaid。
-- 分别导出 A4 PDF，检查分页、字体替换、表格换行和代码块拆分。
+- Preview all four themes with `Theme_Test_Kitchen_Sink.md`.
+- Check common Windows scaling settings and narrow-window layouts.
+- Check links, selection, caret, hover, focus, and sidebar active states.
+- Check tables, long links, long code, formulas, and Mermaid.
+- Export A4 PDFs and inspect pagination, font substitution, table wrapping, and code-block splitting.
 
-## 后续方向
+## Future Directions
 
-Azure 与 Forest 稳定后，Lumen Graphite 将用于验证语义令牌能否低成本扩展到近乎无彩色的专业主题。Lumen Burgundy 是更偏编辑与文学气质的远期候选，不属于当前版本范围。
+After Azure and Forest stabilize, Lumen Graphite will test whether semantic tokens can expand efficiently into a near-achromatic professional theme. Lumen Burgundy is a later editorial and literary candidate and is outside the current release scope.
 
 ## License
 

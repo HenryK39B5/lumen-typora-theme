@@ -10,6 +10,14 @@ references/
 Theme_Test_Kitchen_Sink.md
 Theme_Showcase.md
 
+# Image generation workspace
+.venv/
+output/imagegen/
+tmp/imagegen/
+output/playwright/
+tmp/poster/
+.playwright-cli/
+
 # 系统与编辑器文件
 .DS_Store
 Thumbs.db
