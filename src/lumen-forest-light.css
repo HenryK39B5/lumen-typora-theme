@@ -20,6 +20,8 @@
     --print-accent: #2f7d57;
     --print-accent-strong: #1d6144;
     --print-accent-soft: #eaf5ef;
+    --print-inline-code-bg: #eaf5ef;
+    --print-inline-code-text: #1d6144;
 
     --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
     --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;

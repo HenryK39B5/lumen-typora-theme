@@ -15,6 +15,7 @@ $requiredTokens = @(
     '--color-accent-soft', '--color-border', '--color-selection',
     '--color-focus', '--shadow-subtle', '--shadow-elevated',
     '--print-accent', '--print-accent-strong', '--print-accent-soft',
+    '--print-inline-code-bg', '--print-inline-code-text',
     '--component-mermaid-label-bg',
     '--font-reading', '--font-ui', '--font-code'
 )
@@ -66,7 +67,11 @@ if (-not (Test-Path $basePath)) {
         'svg\[id\^="mermaid"\]\s+text',
         'svg\[id\^="mermaid"\]\s+foreignObject\s*\{[\s\S]{0,120}isolation:\s*isolate',
         '#write h3\.md-focus::before[\s\S]{0,260}content:\s*"//"',
+        '#write h3\.md-focus::before[\s\S]{0,520}position:\s*static\s*!important',
+        '#write h3\.md-focus::before[\s\S]{0,700}border:\s*0\s*!important',
         '#write h4\.md-focus::before[\s\S]{0,220}display:\s*none\s*!important',
+        '--component-inline-code-bg:\s*var\(--print-inline-code-bg\)',
+        'body\s*>\s*header[\s\S]{0,300}background:\s*#ffffff\s*!important',
         'print-color-adjust:\s*economy'
     )) {
         if ($base -notmatch $requiredPattern) {
