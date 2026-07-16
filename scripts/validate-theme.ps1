@@ -86,6 +86,16 @@ if (-not (Test-Path $basePath)) {
         '--color-bg:\s*#ffffff',
         '--syntax-keyword:\s*#7b3fa1',
         '--syntax-comment:\s*#6e7781'
+        , 'html\s*\{[\s\S]{0,80}font-size:\s*15px'
+        , '#write\s*\{[\s\S]{0,260}line-height:\s*1\.5'
+        , 'table\s*\{[\s\S]{0,360}width:\s*auto\s*!important[\s\S]{0,120}max-width:\s*100%\s*!important'
+        , 'table\s*\{[\s\S]{0,500}margin-left:\s*auto\s*!important'
+        , 'table\s*\{[\s\S]{0,500}margin-right:\s*auto\s*!important'
+        , 'table\s+th,\s*table\s+td[\s\S]{0,500}overflow-wrap:\s*anywhere\s*!important'
+        , 'table\s+th,\s*table\s+td[\s\S]{0,500}word-break:\s*break-word\s*!important'
+        , 'table\s+code[\s\S]{0,180}overflow-wrap:\s*anywhere\s*!important'
+        , 'thead\s*\{[\s\S]{0,100}display:\s*table-header-group'
+        , 'table\s+tr\s*\{[\s\S]{0,140}break-inside:\s*avoid'
     )) {
         if ($base -notmatch $requiredPattern) {
             $failures.Add("Missing regression rule: $requiredPattern")

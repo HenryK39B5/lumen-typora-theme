@@ -194,6 +194,13 @@ gantt
 | Lumen Azure | Clear blue | Bright blue | A long English sentence verifies that cells wrap without forcing the page beyond the editor width. |
 | Lumen Forest | Deep emerald | Pine teal | 中英文混排用于确认表格在窄窗口和 PDF 中仍保持合理字宽与行高。 |
 
+### 极宽打印表格
+
+| 事件 | 基准 | 窗口 | 样本 | 收益 | 波动 | 成交 | 诊断 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 调入 | 932047.CSI | [-20,+20] | 47 | CAR | BHAR | TurnoverRatio | `LumenThemeUnbrokenTokenABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789` |
+| 调出 | REITsIndex | [-5,+5] | 8 | AbnormalReturn | VolatilityChange | LiquidityImpact | https://example.com/a/very/long/path/without/a/convenient/break |
+
 ### 可聚焦链接
 
 [使用键盘聚焦此链接以检查 focus 样式](https://example.com/lumen-focus-test)
