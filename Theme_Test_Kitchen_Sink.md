@@ -18,6 +18,7 @@
 还有 ~~删除线 (Strikethrough)~~ 和 <u>下划线 (Underline)</u>。
 这里是 ==高亮文本 (Highlight)==，你应该能看到荧光笔效果。
 这里包含一个 [超链接 (Link)](https://typora.io)，鼠标悬停查看动态下划线效果。
+键盘提示：按 <kbd>Ctrl</kbd> + <kbd>/</kbd> 切换源代码模式，并检查焦点与语法颜色。
 
 ---
 
@@ -91,6 +92,15 @@ print(list_files('.'))
 }
 ```
 
+**Markdown（检查标题语法对比度）:**
+```markdown
+# 一级标题
+## 二级标题
+### 三级标题
+
+正文包含 **强调**、[链接](https://example.com) 和 `行内代码`。
+```
+
 ---
 
 ## 5. 表格 (Tables)
@@ -100,6 +110,15 @@ print(list_files('.'))
 | Henry | 28 | Developer | Active |
 | Alice | 24 | Designer | Pending |
 | Bob | 32 | Manager | Inactive |
+
+### 紧凑双列表格
+
+| Key | Value |
+| --- | ---: |
+| Retry | 3 |
+| Timeout | 1500 ms |
+
+> 表格编辑检查：把光标放入单元格，依次检查工具栏、对齐、增删行列、尺寸网格、Tab 换格和拖动排序。
 
 ---
 
@@ -200,6 +219,26 @@ gantt
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 调入 | 932047.CSI | [-20,+20] | 47 | CAR | BHAR | TurnoverRatio | `LumenThemeUnbrokenTokenABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789` |
 | 调出 | REITsIndex | [-5,+5] | 8 | AbnormalReturn | VolatilityChange | LiquidityImpact | https://example.com/a/very/long/path/without/a/convenient/break |
+
+### 长表格与编辑态
+
+| 序号 | 日期 | 类型 | 数量 | 状态 | 说明 |
+| ---: | :--- | :--- | ---: | :---: | :--- |
+| 01 | 2026-08-01 | Import | 18 | Done | 普通中文说明 |
+| 02 | 2026-08-02 | Export | 7 | Pending | `inline-code-with-a-long-value` |
+| 03 | 2026-08-03 | Review | 12 | Done | [可聚焦链接](https://example.com/table-focus-03) |
+| 04 | 2026-08-04 | Import | 103 | Failed | 中英文 mixed content |
+| 05 | 2026-08-05 | Export | 9 | Done | 空值在下一行验证 |
+| 06 | 2026-08-06 | Review | 0 | Pending |  |
+| 07 | 2026-08-07 | Import | 31 | Done | 横向追踪测试 |
+| 08 | 2026-08-08 | Export | 24 | Pending | Hover row tracking |
+| 09 | 2026-08-09 | Review | 5 | Done | Tab 键换格测试 |
+| 10 | 2026-08-10 | Import | 67 | Failed | 单元格焦点边框测试 |
+| 11 | 2026-08-11 | Export | 42 | Done | 多页 PDF 表头重复测试 |
+| 12 | 2026-08-12 | Review | 16 | Pending | 避免打印时拆分本行 |
+| 13 | 2026-08-13 | Import | 88 | Done | Resize table grid |
+| 14 | 2026-08-14 | Export | 19 | Pending | Move row and column |
+| 15 | 2026-08-15 | Review | 6 | Done | 最后一行边框检查 |
 
 ### 可聚焦链接
 

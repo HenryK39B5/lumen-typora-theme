@@ -2,6 +2,7 @@
 
 /** Lumen Forest Light - deep emerald identity with pine-teal interaction. */
 :root {
+    --theme-color-scheme: light;
     --color-bg: #ffffff;
     --color-surface: #fbfdfb;
     --color-surface-muted: #f1f7f3;
@@ -37,6 +38,9 @@
     --component-table-header-bg: #eaf5ef;
     --component-table-header-text: #1d6144;
     --component-table-stripe-bg: #f7faf8;
+    --component-table-row-hover-bg: var(--color-accent-soft);
+    --component-highlight-bg: rgba(255, 208, 64, 0.42);
+    --component-highlight-text: var(--color-text);
     --component-sidebar-bg: #fbfdfb;
     --component-sidebar-active-text: #1d6144;
     --component-toc-bg: #f4faf6;
@@ -51,6 +55,7 @@
     --component-mermaid-label-bg: #ffffff;
 
     --syntax-keyword: #75449a;
+    --syntax-heading: #1d6144;
     --syntax-operator: #17786e;
     --syntax-variable: #aa4650;
     --syntax-variable-muted: #4f5d54;
@@ -58,7 +63,7 @@
     --syntax-number: #925d28;
     --syntax-function: #286e8f;
     --syntax-string: #397936;
-    --syntax-comment: #6d796f;
+    --syntax-comment: #647168;
     --syntax-tag: #a2474d;
     --syntax-property: #286e8f;
 }

@@ -6,6 +6,8 @@
 
 Lumen Series is a Typora theme family for long-form writing, technical documentation, and reliable PDF export. It combines serif reading typography with a modern application interface, using restrained radii, borders, and accent colors so the content remains the visual center.
 
+Current release: `v1.1.0` (2026-08-23). See [CHANGELOG.md](CHANGELOG.md) for the release notes.
+
 | Palette | Light | Dark | Character |
 | --- | --- | --- | --- |
 | Azure | Lumen Azure Light | Lumen Azure Dark | Clear, rational, modern |
@@ -31,7 +33,9 @@ Blockquotes use a fine border and a left accent rule. The table of contents and 
 
 ### Code And Technical Content
 
-Code blocks retain the small red, yellow, and green window controls and use multicolor semantic highlighting. Azure and Forest accents do not replace the distinct colors for strings, keywords, numbers, and other syntax roles. Mermaid text, grids, and task blocks are adjusted separately for light and dark themes.
+Code blocks retain the small red, yellow, and green window controls and use multicolor semantic highlighting. Azure and Forest accents do not replace the distinct colors for strings, keywords, numbers, and other syntax roles. The same semantic palette now covers Typora's source code mode. Mermaid text, grids, and task blocks are adjusted separately for light and dark themes.
+
+Compact tables stay close to their content width, while wide data tables scroll locally instead of forcing the whole document sideways or crushing columns in narrow windows. Row hover and cell focus improve tracking, and Typora's table toolbar and resize grid receive separate UI-safe styling.
 
 ### Windows-Friendly Defaults
 
@@ -116,8 +120,9 @@ If `pwsh` is unavailable, run `powershell -NoProfile -ExecutionPolicy Bypass -Fi
 
 - Preview all four themes with `Theme_Test_Kitchen_Sink.md`.
 - Check common Windows scaling settings and narrow-window layouts.
-- Check links, selection, caret, hover, focus, and sidebar active states.
-- Check tables, long links, long code, formulas, and Mermaid.
+- Check links, selection, caret, keyboard focus, source code mode, and sidebar active states.
+- Check compact and wide tables, local horizontal scrolling, cell focus, and Typora's table toolbar and resize grid.
+- Check long links, long code, formulas, and Mermaid.
 - Export A4 PDFs and inspect pagination, font substitution, table wrapping, and code-block splitting.
 
 ## Future Directions
