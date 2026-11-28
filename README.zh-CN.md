@@ -27,7 +27,7 @@ Lumen Series（`v2.0.0`）是一套面向长文写作、技术笔记与正式 PD
 
 ### 方式一：从 Releases 下载（推荐）
 
-1. 前往 [GitHub Releases](https://github.com/HenryK39B5/typora_theme_custom/releases) 下载 `lumen-series-v2.0.0.zip`。
+1. 前往 [GitHub Releases](https://github.com/HenryK39B5/lumen-typora-theme/releases) 下载 `lumen-series-v2.0.0.zip`。
 2. 在 Typora 中打开 `文件` -> `偏好设置` -> `外观`，点击 `打开主题文件夹`。
 3. 将压缩包直接解压到主题目录中，确保 4 个 `.css` 入口文件与 `lumen-series/` 文件夹位于同一级：
 

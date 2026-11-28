@@ -27,7 +27,7 @@ It pairs serif reading typography with a restrained sans-serif interface, keepin
 
 ### Option 1: Download from Releases (Recommended)
 
-1. Download `lumen-series-v2.0.0.zip` from [GitHub Releases](https://github.com/HenryK39B5/typora_theme_custom/releases).
+1. Download `lumen-series-v2.0.0.zip` from [GitHub Releases](https://github.com/HenryK39B5/lumen-typora-theme/releases).
 2. In Typora, open `File` -> `Preferences` -> `Appearance` and click `Open Theme Folder`.
 3. Extract the zip directly into the theme folder so the four `.css` files and the `lumen-series/` directory sit at its root:
 
