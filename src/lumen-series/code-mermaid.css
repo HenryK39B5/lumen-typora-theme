@@ -1,0 +1,164 @@
+/**
+ * Code blocks, inline code, CodeMirror source mode, and Mermaid diagrams.
+ */
+
+/* Clean editorial code blocks without decorative window dots */
+#write .md-fences {
+    margin: 1.45rem 0;
+    padding: 0.95rem 1.15rem;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    line-height: 1.62;
+    border-radius: 6px;
+    background-color: var(--component-code-bg);
+    border: 1px solid var(--component-code-border);
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#write .md-fences:hover,
+#write .md-fences.md-focus {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-subtle);
+}
+
+#write .md-fences .code-tooltip {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    border-radius: 4px;
+    box-shadow: var(--shadow-subtle);
+    font-family: var(--font-ui);
+}
+
+/* Inline code */
+#write code {
+    font-family: var(--font-code);
+    padding: 0.12em 0.38em;
+    border-radius: 4px;
+    background-color: var(--component-inline-code-bg);
+    color: var(--component-inline-code-text);
+    font-size: 0.88em;
+}
+
+/* Code fences and source mode share one semantic syntax palette */
+.cm-s-inner .cm-keyword,
+.cm-s-typora-default .cm-keyword { color: var(--syntax-keyword); }
+.cm-s-inner .cm-header,
+.cm-s-inner .cm-formatting-header,
+.cm-s-typora-default .cm-header,
+.cm-s-typora-default .cm-formatting-header { color: var(--syntax-heading); }
+.cm-s-inner .cm-operator,
+.cm-s-inner .cm-string-2,
+.cm-s-inner .cm-qualifier,
+.cm-s-typora-default .cm-operator,
+.cm-s-typora-default .cm-string-2,
+.cm-s-typora-default .cm-qualifier { color: var(--syntax-operator); }
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-tag,
+.cm-s-typora-default .cm-variable,
+.cm-s-typora-default .cm-tag { color: var(--syntax-variable); }
+.cm-s-inner .cm-variable-2,
+.cm-s-inner .cm-meta,
+.cm-s-typora-default .cm-variable-2,
+.cm-s-typora-default .cm-meta,
+.cm-s-typora-default .cm-formatting { color: var(--syntax-variable-muted); }
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-builtin,
+.cm-s-typora-default .cm-variable-3,
+.cm-s-typora-default .cm-builtin { color: var(--syntax-type); }
+.cm-s-inner .cm-atom,
+.cm-s-inner .cm-number,
+.cm-s-inner .cm-attribute,
+.cm-s-typora-default .cm-atom,
+.cm-s-typora-default .cm-number,
+.cm-s-typora-default .cm-attribute { color: var(--syntax-number); }
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-property,
+.cm-s-typora-default .cm-def,
+.cm-s-typora-default .cm-property { color: var(--syntax-function); }
+.cm-s-inner .cm-string,
+.cm-s-typora-default .cm-string { color: var(--syntax-string); }
+.cm-s-inner .cm-comment,
+.cm-s-typora-default .cm-comment {
+    color: var(--syntax-comment);
+    font-style: italic;
+}
+
+.cm-s-typora-default.CodeMirror,
+.cm-s-typora-default .CodeMirror-gutters {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.cm-s-typora-default .CodeMirror-gutters {
+    border-color: var(--color-border);
+}
+
+.cm-s-typora-default .CodeMirror-linenumber {
+    color: var(--color-text-muted);
+}
+
+.CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected {
+    background: var(--color-selection);
+}
+
+.CodeMirror-cursor {
+    width: 0;
+    border-left: 2px solid var(--color-focus);
+    border-right: none;
+}
+
+.CodeMirror {
+    caret-color: var(--color-focus);
+}
+
+.CodeMirror-activeline-background {
+    background: transparent;
+}
+
+.CodeMirror-focused .CodeMirror-activeline-background {
+    background: var(--color-accent-soft);
+}
+
+/* Mermaid diagrams */
+.mermaid foreignObject,
+svg[id^="mermaid"] foreignObject {
+    isolation: isolate;
+}
+
+.mermaid text,
+.mermaid .titleText,
+.mermaid .sectionTitle,
+.mermaid .taskText,
+.mermaid .taskTextOutsideLeft,
+.mermaid .taskTextOutsideRight,
+.mermaid .label text,
+.mermaid .edgeLabel,
+.mermaid .label,
+.mermaid foreignObject div,
+svg[id^="mermaid"] text,
+svg[id^="mermaid"] foreignObject div {
+    fill: var(--component-mermaid-text) !important;
+    color: var(--component-mermaid-text) !important;
+    stroke: none !important;
+}
+
+.mermaid .edgeLabel rect,
+.mermaid .labelBkg,
+svg[id^="mermaid"] .edgeLabel rect,
+svg[id^="mermaid"] .labelBkg {
+    fill: var(--component-mermaid-label-bg) !important;
+    background: var(--component-mermaid-label-bg) !important;
+}
+
+.mermaid .grid .tick line {
+    stroke: var(--component-mermaid-grid) !important;
+}
+
+.mermaid .task,
+svg[id^="mermaid"] .task {
+    fill: var(--component-mermaid-task) !important;
+    stroke: var(--component-mermaid-task-border) !important;
+}

@@ -1,0 +1,39 @@
+/**
+ * Bridge Lumen semantic tokens to Typora's built-in controller variables.
+ */
+:root {
+    color-scheme: var(--theme-color-scheme);
+
+    /* Core surfaces and text */
+    --bg-color: var(--color-bg);
+    --text-color: var(--color-text);
+    --md-char-color: var(--color-text-muted);
+    --meta-content-color: var(--color-text-muted);
+    --blur-text-color: var(--color-text-muted);
+
+    /* Interactive & primary controls */
+    --primary-color: var(--color-accent-interactive);
+    --primary-btn-border-color: var(--color-accent-strong);
+    --primary-btn-text-color: var(--color-bg);
+    --control-text-color: var(--color-text-muted);
+    --control-text-hover-color: var(--color-text);
+    --window-border: 1px solid var(--color-border);
+
+    /* Selection & search */
+    --select-text-bg-color: var(--color-selection);
+    --select-text-font-color: var(--color-text);
+    --search-select-bg-color: var(--color-accent-soft);
+    --search-select-text-color: var(--color-text);
+
+    /* Sidebar & lists */
+    --side-bar-bg-color: var(--component-sidebar-bg);
+    --active-file-bg-color: var(--color-accent-soft);
+    --active-file-text-color: var(--component-sidebar-active-text);
+    --active-file-border-color: var(--color-accent);
+    --item-hover-bg-color: var(--color-surface-muted);
+    --item-hover-text-color: var(--color-text);
+
+    /* Code & raw blocks */
+    --monospace: var(--font-code);
+    --rawblock-edit-panel-bd: var(--color-border);
+}

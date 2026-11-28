@@ -1,0 +1,411 @@
+/**
+ * A4 Print / PDF Export Rules.
+ * Normalizes screen tokens to crisp paper colors and keeps tables/code printable.
+ */
+
+@page {
+    size: A4;
+    margin: 16mm 14mm;
+    background: #ffffff;
+}
+
+@media print {
+    html:root {
+        color-scheme: light;
+        --theme-color-scheme: light;
+        --bg-color: #ffffff;
+        --text-color: #111111;
+        --side-bar-bg-color: #ffffff;
+        --active-file-bg-color: #f7f7f7;
+        --active-file-text-color: #111111;
+        --item-hover-bg-color: #f7f7f7;
+        --item-hover-text-color: #111111;
+        --color-bg: #ffffff;
+        --color-surface: #ffffff;
+        --color-surface-muted: #f7f7f7;
+        --color-text: #111111;
+        --color-text-muted: #555555;
+        --color-heading: #111111;
+        --color-accent: var(--print-accent);
+        --color-accent-strong: var(--print-accent-strong);
+        --color-accent-interactive: var(--print-accent);
+        --color-accent-soft: var(--print-accent-soft);
+        --color-border: #d5d5d5;
+        --color-selection: var(--print-accent-soft);
+        --color-focus: var(--print-accent);
+        --shadow-subtle: none;
+        --shadow-elevated: none;
+        --component-blockquote-bg: #f7f7f7;
+        --component-blockquote-text: #333333;
+        --component-blockquote-border: #d5d5d5;
+        --component-code-bg: #f7f7f7;
+        --component-code-border: #d5d5d5;
+        --component-inline-code-bg: var(--print-inline-code-bg);
+        --component-inline-code-text: var(--print-inline-code-text);
+        --component-table-header-bg: #eeeeee;
+        --component-table-header-text: #222222;
+        --component-table-stripe-bg: #f8f8f8;
+        --component-table-row-hover-bg: #f8f8f8;
+        --component-highlight-bg: rgba(255, 208, 64, 0.42);
+        --component-highlight-text: #111111;
+        --component-sidebar-bg: #ffffff;
+        --component-sidebar-active-text: var(--print-accent-strong);
+        --component-toc-bg: #f7f7f7;
+        --component-meta-bg: #f7f7f7;
+        --component-meta-text: #222222;
+        --component-scrollbar-thumb: #c8c8c8;
+        --component-marker: var(--print-accent);
+        --component-mermaid-text: #222222;
+        --component-mermaid-grid: #c8c8c8;
+        --component-mermaid-task: var(--print-accent-soft);
+        --component-mermaid-task-border: var(--print-accent);
+        --component-mermaid-label-bg: #ffffff;
+        --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
+        --syntax-keyword: #7b3fa1;
+        --syntax-heading: #175da9;
+        --syntax-operator: #187989;
+        --syntax-variable: #b13c49;
+        --syntax-variable-muted: #4e5968;
+        --syntax-type: #8a6518;
+        --syntax-number: #9a591f;
+        --syntax-function: #175da9;
+        --syntax-string: #397a32;
+        --syntax-comment: #65717d;
+        --syntax-tag: #a93f4b;
+        --syntax-property: #175da9;
+    }
+
+    html {
+        font-size: 15px;
+        background: #ffffff !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        max-width: none !important;
+        -webkit-print-color-adjust: economy;
+        print-color-adjust: economy;
+    }
+
+    html,
+    body,
+    body #write,
+    body content,
+    content,
+    .typora-export #write,
+    .typora-export-content,
+    body .typora-export-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+
+    body content,
+    content,
+    body .typora-export-content,
+    .typora-export-content {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+    }
+
+    body .typora-export-sidebar {
+        display: none !important;
+        width: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    #write {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        line-height: 1.58;
+        background: #ffffff !important;
+        overflow: visible !important;
+        orphans: 3;
+        widows: 3;
+    }
+
+    #write p {
+        margin: 0.35rem 0;
+    }
+
+    #write h1, #write h2, #write h3,
+    #write h4, #write h5, #write h6 {
+        color: #111111 !important;
+        page-break-after: avoid;
+        break-after: avoid;
+        margin-top: 0.95em;
+        margin-bottom: 0.4em;
+        line-height: 1.24;
+    }
+
+    #write h1 { font-size: 1.68rem; padding-bottom: 0.18rem; }
+    #write h2 { font-size: 1.36rem; margin-top: 1.15em; padding-bottom: 0.2rem; }
+    #write h2::after { height: 1px; }
+    #write h3 { font-size: 1.12rem; margin-top: 0.9em; }
+    #write h4 { font-size: 1rem; margin-top: 0.75em; }
+    #write h5, #write h6 { font-size: 0.94rem; }
+
+    #write ul,
+    #write ol {
+        margin: 0.35rem 0;
+        padding-left: 1.35rem;
+    }
+
+    #write li {
+        margin-bottom: 0.18rem;
+    }
+
+    #write blockquote {
+        margin: 0.65rem 0;
+        padding: 0.55rem 0.75rem;
+        background: #f7f7f7 !important;
+        border-color: #d5d5d5 !important;
+        border-left-color: var(--print-accent) !important;
+        color: #333333 !important;
+        border-radius: 5px;
+        box-shadow: none;
+        overflow: visible;
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    #write .md-fences {
+        margin: 0.65rem 0;
+        padding: 0.6rem 0.75rem !important;
+        font-size: 0.82rem;
+        line-height: 1.38;
+        border-radius: 5px;
+        box-shadow: none;
+        overflow: visible !important;
+        white-space: pre-wrap;
+        page-break-inside: auto;
+        break-inside: auto;
+        background: #f7f7f7 !important;
+        border-color: #d5d5d5 !important;
+        color: #222222 !important;
+    }
+
+    #write code {
+        padding: 0.05rem 0.26rem;
+        font-size: 0.84em;
+        background: var(--component-inline-code-bg) !important;
+        color: var(--component-inline-code-text) !important;
+    }
+
+    #write table:not(.md-grid-board) {
+        display: table !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin-top: 0.75rem !important;
+        margin-right: auto !important;
+        margin-bottom: 0.75rem !important;
+        margin-left: auto !important;
+        font-size: 0.86rem;
+        border-radius: 0;
+        overflow: visible;
+        table-layout: auto !important;
+        white-space: normal !important;
+        word-break: normal;
+        overflow-wrap: anywhere;
+        page-break-inside: auto;
+        break-inside: auto;
+        background: #ffffff !important;
+    }
+
+    #write table:not(.md-grid-board) th,
+    #write table:not(.md-grid-board) td {
+        min-width: 0 !important;
+        padding: 0.26rem 0.42rem;
+        line-height: 1.32;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        border-color: #d5d5d5 !important;
+        color: #222222 !important;
+    }
+
+    #write table:not(.md-grid-board) code {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    #write table:not(.md-grid-board) th {
+        background: #eeeeee !important;
+    }
+
+    #write table:not(.md-grid-board) tbody tr:nth-child(even) > td {
+        background: #f8f8f8 !important;
+    }
+
+    #write strong,
+    #write b,
+    #write a,
+    #write li {
+        color: #111111 !important;
+    }
+
+    #write thead {
+        display: table-header-group;
+    }
+
+    #write table:not(.md-grid-board) tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    #write tr,
+    #write td,
+    #write th,
+    #write pre,
+    #write blockquote {
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    #write img {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-shadow: none;
+        border-radius: 4px;
+        max-height: 190mm;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #write hr {
+        margin: 0.85rem 0;
+    }
+
+    #write pre.md-meta-block,
+    #write .md-toc {
+        margin: 0.7rem 0;
+        padding: 1.65rem 0.72rem 0.62rem;
+        border-radius: 6px;
+        box-shadow: none;
+        overflow: visible;
+        page-break-inside: auto;
+        break-inside: auto;
+        background: #f7f7f7 !important;
+        border-color: #d5d5d5 !important;
+        color: #222222 !important;
+    }
+
+    .mermaid,
+    svg[id^="mermaid"] {
+        background: #ffffff !important;
+        color: #222222 !important;
+    }
+
+    .mermaid text,
+    .mermaid .label text,
+    .mermaid .edgeLabel,
+    .mermaid foreignObject div,
+    svg[id^="mermaid"] text,
+    svg[id^="mermaid"] foreignObject div {
+        fill: #222222 !important;
+        color: #222222 !important;
+    }
+
+    .mermaid .edgeLabel rect,
+    .mermaid .labelBkg,
+    svg[id^="mermaid"] .edgeLabel rect,
+    svg[id^="mermaid"] .labelBkg {
+        fill: #ffffff !important;
+        background: #ffffff !important;
+    }
+
+    .mermaid .task,
+    svg[id^="mermaid"] .task {
+        fill: var(--print-accent-soft) !important;
+        stroke: var(--print-accent) !important;
+    }
+
+    #write pre.md-meta-block {
+        font-size: 0.82rem;
+        line-height: 1.38;
+        border-left-color: var(--print-accent) !important;
+    }
+
+    #write pre.md-meta-block,
+    #write pre.md-meta-block *,
+    #write pre.md-meta-block .md-meta,
+    #write .md-toc,
+    #write .md-toc * {
+        color: #222222 !important;
+    }
+
+    #write pre.md-meta-block::before,
+    #write .md-toc::before {
+        top: 0.48rem;
+        left: 0.58rem;
+        padding: 0.08rem 0.38rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.04em;
+    }
+
+    #write .md-toc {
+        font-size: 0.86rem;
+        line-height: 1.32;
+    }
+
+    #write .md-toc::after,
+    #write pre.md-meta-block::after {
+        display: none;
+    }
+
+    #write .md-toc-inner {
+        padding: 0.18rem 0.36rem;
+        border-radius: 4px;
+    }
+
+    #write .md-toc-inner::before {
+        width: 0.28rem;
+        height: 0.28rem;
+        margin-right: 0.38rem;
+    }
+
+    #write .md-toc-h2 { padding-left: 0.58rem; }
+    #write .md-toc-h3 { padding-left: 1.16rem; }
+    #write .md-toc-h4 { padding-left: 1.74rem; }
+    #write .md-toc-h5 { padding-left: 2.32rem; }
+    #write .md-toc-h6 { padding-left: 2.9rem; }
+
+    #write a {
+        background: none;
+        padding-bottom: 0;
+    }
+
+    #write mark {
+        background-size: 100% 0.42em;
+    }
+
+    #write .md-task-list-item input[type="checkbox"] {
+        width: 0.95rem;
+        height: 0.95rem;
+        top: 0.18rem;
+    }
+
+    #write .md-task-list-item {
+        padding-left: 1.35rem !important;
+    }
+}

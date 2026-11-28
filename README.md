@@ -1,87 +1,35 @@
-# Lumen Series: A Clear, Quiet Typora Theme
+# Lumen Series
 
 **English** | [简体中文](README.zh-CN.md)
 
 ![Lumen Series for Typora](assets/preview/lumen-series-poster-en.png)
 
-Lumen Series is a Typora theme family for long-form writing, technical documentation, and reliable PDF export. It combines serif reading typography with a modern application interface, using restrained radii, borders, and accent colors so the content remains the visual center.
+Lumen Series (`v2.0.0`) is a quiet, modern editorial theme family for Typora, built for long-form writing, technical notes, and clean A4 PDF export.
 
-Current release: `v1.1.0` (2026-08-23). See [CHANGELOG.md](CHANGELOG.md) for the release notes.
+It pairs serif reading typography with a restrained sans-serif interface, keeping borders, accents, and spacing out of your way so the writing stays in focus.
+
+## Themes
 
 | Palette | Light | Dark | Character |
 | --- | --- | --- | --- |
-| Azure | Lumen Azure Light | Lumen Azure Dark | Clear, rational, modern |
-| Forest | Lumen Forest Light | Lumen Forest Dark | Quiet, natural, comfortable |
+| Azure | **Lumen Azure Light** | **Lumen Azure Dark** | Clear, rational, crisp blue |
+| Forest | **Lumen Forest Light** | **Lumen Forest Dark** | Calm, natural, deep emerald |
 
-## Design Principles
+## Design Highlights
 
-- **Content first:** Body text and headings carry the hierarchy; color supports navigation, emphasis, and interaction.
-- **One component language:** Azure and Forest share typography, spacing, radii, and interaction rules.
-- **Restrained modernity:** Quotes, tables of contents, metadata, and code blocks use fine borders and quiet surface colors instead of decorative glow.
-- **Distinct palette identities:** Azure communicates clarity through blue; Forest uses deep emerald and pine teal for a calmer reading experience.
-- **Reliable export:** A4 margins, pagination, tables, code blocks, images, and print colors have dedicated rules.
-
-## Features
-
-### Long-form Typography
-
-The content width, paragraph leading, and H1-H6 hierarchy are tuned for desktop reading. Headings retain serif typography while short accent rules and compact `//` markers provide a modern identity.
-
-### Quiet Structured Components
-
-Blockquotes use a fine border and a left accent rule. The table of contents and YAML metadata retain clear hierarchy while avoiding oversized radii, strong gradients, and persistent floating shadows.
-
-### Code And Technical Content
-
-Code blocks retain the small red, yellow, and green window controls and use multicolor semantic highlighting. Azure and Forest accents do not replace the distinct colors for strings, keywords, numbers, and other syntax roles. The same semantic palette now covers Typora's source code mode. Mermaid text, grids, and task blocks are adjusted separately for light and dark themes.
-
-Compact tables stay close to their content width, while wide data tables scroll locally instead of forcing the whole document sideways or crushing columns in narrow windows. Row hover and cell focus improve tracking, and Typora's table toolbar and resize grid receive separate UI-safe styling.
-
-### Windows-Friendly Defaults
-
-The themes prioritize common Windows fonts including Segoe UI, Microsoft YaHei, Cascadia Code, and Consolas. The sidebar, outline, editor, and code surfaces each use an appropriate font role. Scrollbars have a wider pointer target, and editor padding tightens in narrower windows.
-
-## PDF Export
-
-Print styles use a white page and compact A4 layout. Azure and Forest retain their blue or green heading rules, statuses, diagrams, and inline-code labels while tables, code blocks, blockquotes, and pagination follow paper-specific rules.
-
-Typora's native PDF header and footer are outside theme CSS. When a Dark theme is exported with `Current Theme`, the document body can be normalized to paper colors, but the native header and footer may still inherit the dark page background. According to [Typora's export documentation](https://support.typoraio.cn/Export/#pdf), Windows and Linux PDF export should use a Light theme. Create the following presets once, then choose them directly from the Export menu without changing the editor theme:
-
-| PDF preset | Theme | Use with |
-| --- | --- | --- |
-| `PDF - Lumen Azure` | `Lumen Azure Light` | Lumen Azure Light / Dark |
-| `PDF - Lumen Forest` | `Lumen Forest Light` | Lumen Forest Light / Dark |
-
-One-time setup:
-
-1. Press `Ctrl + ,` to open Preferences, then select `Export`.
-2. Click `+` at the bottom of the left list and choose `PDF (Typora / WebKit)`.
-3. Use the pencil button to rename the item to `PDF - Lumen Azure` or `PDF - Lumen Forest`.
-4. Under `Theme`, choose the matching Lumen Light theme.
-5. Configure A4, margins, title header, and page-number footer as needed. Each preset stores these options independently.
-6. For later exports, select the matching Lumen preset directly from `File` -> `Export`.
-
-Typora cannot automatically choose an export preset from the active editor theme. When using unrelated themes, keep using the built-in `PDF` item with `Current Theme`. Users who use only one Lumen palette need to create only its corresponding preset.
-
-## Fonts
-
-Lumen does not bundle fonts. It uses locally installed fonts with complete fallback chains:
-
-- Reading and headings: `Times New Roman`, `Georgia`, Kai-style Chinese fonts, `Microsoft YaHei`, `serif`
-- Interface and labels: `Segoe UI`, `Microsoft YaHei`, `sans-serif`
-- Code: `JetBrains Mono`, `Cascadia Code`, `Fira Code`, `SFMono-Regular`, `Consolas`
-
-Windows default fonts are sufficient. Installing **JetBrains Mono** is recommended for the intended code appearance; Cascadia Code and Fira Code are suitable alternatives. Chinese body text falls back to a Kai-style font or Microsoft YaHei according to the system.
-
-Missing optional fonts do not break the layout, but they change its character. PDF export uses fonts available on the exporting device, so check pagination and text width when delivering files across devices.
+- **Adaptive Screen & Print Typography:** On screen, Lumen prioritizes `Georgia` paired with Song-style Chinese serif fonts (`Noto Serif SC`, `Songti SC`, `SimSun`) for sharp 1080p and HiDPI rendering. When exporting to PDF, print styles automatically switch to `Times New Roman` and `KaiTi` for a formal, publication-grade look.
+- **Editorial Hierarchy:** Clean H1–H6 scale with a subtle accent rule on H2 and a compact `//` monospace prefix on H3. Blockquotes, YAML Front Matter, and tables of contents use fine borders and quiet surface tints without heavy shadows.
+- **Distraction-Free Code & Diagrams:** Code blocks use a clean, border-framed layout with unified semantic syntax highlighting across both fenced blocks and Typora's source code mode. Mermaid diagrams adapt cleanly to light and dark surfaces.
+- **Readable Tables:** Horizontal-only dividers keep tables airy. Compact tables hug their content, while wide tables scroll locally inside the table container without breaking words mid-identifier or causing page-level horizontal overflow.
+- **Cohesive Typora UI:** Sidebars, outline, quick-open, search panels, table toolbars, and Typora's Preferences window all follow the active theme's light or dark palette consistently.
 
 ## Installation
 
-1. Download or clone this repository.
-2. In Typora, open `File` -> `Preferences` -> `Appearance`.
-3. Click `Open Theme Folder`.
-4. Copy the four entry files and the `lumen-series` folder from `src` into the theme folder.
-5. Restart Typora and choose a Lumen theme from the `Themes` menu.
+### Option 1: Download from Releases (Recommended)
+
+1. Download `lumen-series-v2.0.0.zip` from [GitHub Releases](https://github.com/HenryK39B5/typora_theme_custom/releases).
+2. In Typora, open `File` -> `Preferences` -> `Appearance` and click `Open Theme Folder`.
+3. Extract the zip directly into the theme folder so the four `.css` files and the `lumen-series/` directory sit at its root:
 
 ```text
 themes/
@@ -91,43 +39,64 @@ themes/
   lumen-forest-dark.css
   lumen-series/
     _base.css
+    code-mermaid.css
+    components.css
+    layout.css
+    print.css
+    tables.css
+    tokens-bridge.css
+    typography.css
+    ui-chrome.css
 ```
 
-## File Structure
+4. Restart Typora and select your preferred Lumen theme from the `Themes` menu.
 
-```text
-src/                              Theme entry points and shared base styles
-scripts/validate-theme.ps1        Theme and release contract validation
-assets/preview/                   English and Chinese 4K posters
-tools/poster/                     Deterministic bilingual poster source and renderer
+### Option 2: Clone Repository
+
+Clone this repository and copy the contents of `src/` into your Typora theme folder following the layout above.
+
+## PDF Export
+
+Lumen includes dedicated A4 print rules with white paper backgrounds, repeated table headers, row-break protection, and formal `Times New Roman` + `KaiTi` typography.
+
+On Windows and Linux, Typora's native PDF header and footer sit outside theme CSS, so exporting from a Dark theme with `Current Theme` can leave the native header/footer dark. Set up two Light-based export presets once, and you can export directly from any active theme (Light or Dark):
+
+| Export Preset | Theme | Use With |
+| --- | --- | --- |
+| `PDF - Lumen Azure` | `Lumen Azure Light` | Lumen Azure Light / Dark |
+| `PDF - Lumen Forest` | `Lumen Forest Light` | Lumen Forest Light / Dark |
+
+1. Open `Preferences` (`Ctrl + ,`) -> `Export`.
+2. Click `+` at the bottom left, choose `PDF (Typora / WebKit)`, and rename it to `PDF - Lumen Azure` (or `PDF - Lumen Forest`).
+3. Set `Theme` to the matching Light theme and configure your A4 margins/headers/footers.
+4. For future exports, pick the preset directly from `File` -> `Export`. Keep the built-in `PDF` (`Current Theme`) item for unrelated themes.
+
+## Fonts
+
+Lumen relies on locally installed system fonts with graceful fallbacks—no font installation is required:
+
+- **Screen reading:** `Georgia`, `Newsreader`, `Source Serif 4`, `Noto Serif SC`, `Songti SC`, `SimSun`, `Microsoft YaHei`
+- **Print / PDF:** `Times New Roman`, `Georgia`, `KaiTi`, `SimKai`, `STKaiti`, `Microsoft YaHei`
+- **UI & tables:** `Segoe UI`, `Microsoft YaHei`
+- **Code:** `JetBrains Mono`, `Cascadia Code`, `Fira Code`, `Consolas`
+
+Installing **JetBrains Mono** (or using Windows built-in **Cascadia Code**) is recommended for the best code block appearance.
+
+## Development
+
+Validate theme tokens, contrast ratios, and print normalization:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\validate-theme.ps1
 ```
 
-Regenerate both posters with:
+Regenerate the bilingual 4K preview posters:
 
 ```powershell
 node tools/poster/render.mjs
 ```
 
-The renderer starts a temporary local server, verifies the `3840 x 1920` layout and page boundaries with Playwright, writes both PNG files, and then closes the server.
-
-## Development And Validation
-
-```powershell
-pwsh -NoProfile -File scripts/validate-theme.ps1
-```
-
-If `pwsh` is unavailable, run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\validate-theme.ps1` in Windows PowerShell.
-
-- Preview all four themes with `Theme_Test_Kitchen_Sink.md`.
-- Check common Windows scaling settings and narrow-window layouts.
-- Check links, selection, caret, keyboard focus, source code mode, and sidebar active states.
-- Check compact and wide tables, local horizontal scrolling, cell focus, and Typora's table toolbar and resize grid.
-- Check long links, long code, formulas, and Mermaid.
-- Export A4 PDFs and inspect pagination, font substitution, table wrapping, and code-block splitting.
-
-## Future Directions
-
-After Azure and Forest stabilize, Lumen Graphite will test whether semantic tokens can expand efficiently into a near-achromatic professional theme. Lumen Burgundy is a later editorial and literary candidate and is outside the current release scope.
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## License
 

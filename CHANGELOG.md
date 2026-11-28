@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.0.0 - 2026-11-28
+
+Major architecture refactor and Modern Editorial aesthetic redesign across all four Lumen themes (`Lumen Azure Light`, `Lumen Azure Dark`, `Lumen Forest Light`, `Lumen Forest Dark`).
+
+### Changed
+
+- **Modular CSS Architecture:** Split the monolithic `_base.css` into focused modules (`tokens-bridge.css`, `layout.css`, `typography.css`, `components.css`, `tables.css`, `code-mermaid.css`, `ui-chrome.css`, `print.css`).
+- **Adaptive Screen & Print Typography:** Switched screen reading typography to `Georgia` + Song-style Chinese serif (`Noto Serif SC`, `Songti SC`, `SimSun`) for crisp 1080p/HiDPI legibility, while `@media print` automatically switches to `Times New Roman` + `KaiTi` for formal A4 PDF deliverables.
+- **Restrained Modern Editorial Styling:** Removed decorative macOS traffic-light dots from code blocks, replaced `✻` dividers with a minimalist hairline rule, removed distracting image hover jumps, and refined dark-mode `<mark>` highlights.
+- **Cleaner Tables:** Replaced internal vertical gridlines with horizontal-only dividers and fixed `overflow-wrap: anywhere` so normal English/camelCase words no longer split mid-word in wide scrollable tables.
+- **Consistent UI Chrome & Preferences Fix:** Unified sidebar and outline typography under `--font-ui`, completed Typora root variable bridging, and fixed `.ty-preferences` so Typora's Preferences window renders cohesively in both Light and Dark themes.
+- **Updated Validation & Posters:** Simplified `scripts/validate-theme.ps1` to validate tokens, WCAG contrast ratios, and print normalization without brittle CSS source regexes; regenerated bilingual 4K preview posters.
+
 ## v1.1.0 - 2026-08-23
 
 This release focuses on real-document use, especially table editing, narrow windows, source code mode, and PDF export.

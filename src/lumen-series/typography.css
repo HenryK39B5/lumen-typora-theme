@@ -1,0 +1,197 @@
+/**
+ * Modern Editorial Typography: headings, inline prose, links, highlights, keys, and rules.
+ */
+
+#write p {
+    margin: 0.85em 0;
+}
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+    font-weight: 600;
+    margin-top: 1.85em;
+    margin-bottom: 0.75em;
+    line-height: 1.32;
+    color: var(--color-heading);
+    letter-spacing: -0.01em;
+}
+
+#write > h1:first-child,
+#write > h2:first-child {
+    margin-top: 0.4em;
+}
+
+/* Hide Markdown heading markers cleanly without shifting layout */
+#write h1 .md-meta,
+#write h2 .md-meta,
+#write h3 .md-meta,
+#write h4 .md-meta,
+#write h5 .md-meta,
+#write h6 .md-meta {
+    color: transparent;
+    font-size: 0;
+}
+
+#write h1 strong, #write h2 strong, #write h3 strong,
+#write h4 strong, #write h5 strong, #write h6 strong,
+#write h1 b, #write h2 b, #write h3 b,
+#write h4 b, #write h5 b, #write h6 b {
+    color: inherit;
+    font-weight: inherit;
+}
+
+#write h1 {
+    font-size: 2.05rem;
+    font-weight: 700;
+    padding-bottom: 0.42rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+#write h2 {
+    position: relative;
+    font-size: 1.58rem;
+    margin-top: 2.2em;
+    padding-bottom: 0.36rem;
+}
+
+#write h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 2.75rem;
+    height: 2px;
+    background: var(--color-accent);
+    opacity: 0.78;
+    border-radius: 2px;
+}
+
+#write h3 {
+    font-size: 1.28rem;
+    margin-top: 1.7em;
+}
+
+/* Inline prefix avoids flex-wrapping issues when editing inline markup inside H3 */
+#write h3::before,
+#write h3.md-focus::before {
+    content: "//";
+    display: inline-block;
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0.55rem 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--font-code);
+    font-size: 0.74em;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-accent);
+    vertical-align: 0.06em;
+}
+
+#write h4.md-focus::before,
+#write h5.md-focus::before,
+#write h6.md-focus::before {
+    content: none !important;
+    display: none !important;
+}
+
+#write h4 {
+    font-size: 1.1rem;
+    margin-top: 1.4em;
+    color: var(--color-text);
+}
+
+#write h5 {
+    font-size: 0.98rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.02em;
+}
+
+#write h6 {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* Inline links */
+#write a {
+    color: var(--color-accent);
+    text-decoration: none;
+    background: linear-gradient(to right, var(--color-accent), var(--color-accent));
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    transition: background-size 0.24s ease, color 0.18s ease;
+    padding-bottom: 1px;
+}
+
+#write a:hover {
+    color: var(--color-accent-interactive);
+    background-size: 100% 1px;
+}
+
+#write strong,
+#write b {
+    color: var(--color-accent-strong);
+    font-weight: 600;
+}
+
+/* Highlight */
+#write mark {
+    background-color: transparent;
+    background-image: linear-gradient(120deg, var(--component-highlight-bg) 0%, var(--component-highlight-bg) 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 0.55em;
+    background-position: 0 86%;
+    border-radius: 2px;
+    color: var(--component-highlight-text);
+    padding: 0 3px;
+}
+
+/* Keyboard shortcuts */
+#write kbd {
+    display: inline-block;
+    min-width: 1.35em;
+    padding: 0.08em 0.42em;
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-family: var(--font-code);
+    font-size: 0.8em;
+    line-height: 1.35;
+    text-align: center;
+    vertical-align: 0.08em;
+}
+
+/* Minimalist editorial divider */
+#write hr {
+    border: 0;
+    height: 1px;
+    margin: 2.2em auto;
+    background: linear-gradient(to right, transparent, var(--color-border) 18%, var(--color-border) 82%, transparent);
+}
+
+/* Quiet images without distracting hover jumps */
+#write img {
+    display: block;
+    max-width: 100%;
+    margin: 1.35rem auto;
+    border-radius: 6px;
+    box-shadow: var(--shadow-subtle);
+}
+
+#write .md-meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-code);
+    opacity: 0.55;
+}

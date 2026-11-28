@@ -24,7 +24,7 @@
     --print-inline-code-bg: #eaf5ef;
     --print-inline-code-text: #1d6144;
 
-    --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
+    --font-reading: "Georgia", "Newsreader", "Source Serif 4", "Noto Serif SC", "Songti SC", "SimSun", "Microsoft YaHei", serif;
     --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
     --font-code: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, monospace;
 
@@ -39,7 +39,7 @@
     --component-table-header-text: #e0e9e3;
     --component-table-stripe-bg: #212723;
     --component-table-row-hover-bg: var(--color-accent-soft);
-    --component-highlight-bg: rgba(255, 208, 64, 0.42);
+    --component-highlight-bg: rgba(218, 165, 52, 0.28);
     --component-highlight-text: var(--color-text);
     --component-sidebar-bg: #1b211d;
     --component-sidebar-active-text: #add3bd;

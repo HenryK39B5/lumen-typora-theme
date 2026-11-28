@@ -1,0 +1,167 @@
+/**
+ * Tables: clean horizontal rules, readable wrapping without splitting normal words,
+ * local horizontal scroll for wide tables, and isolated Typora resize controls.
+ */
+
+#write table:not(.md-grid-board) {
+    display: block;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 0;
+    max-width: 100%;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    font-family: var(--font-ui);
+    font-size: 0.93rem;
+    table-layout: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#write table:not(.md-grid-board) th,
+#write table:not(.md-grid-board) td {
+    min-width: 4.5rem;
+    padding: 8px 13px;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    line-height: 1.5;
+    vertical-align: top;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#write table:not(.md-grid-board) th {
+    min-width: 5.5rem;
+    background-color: var(--component-table-header-bg);
+    color: var(--component-table-header-text);
+    font-weight: 600;
+}
+
+#write table:not(.md-grid-board) tbody tr:last-child > td {
+    border-bottom: 0;
+}
+
+#write table:not(.md-grid-board) tbody tr:nth-child(even) > td {
+    background-color: var(--component-table-stripe-bg);
+}
+
+#write table:not(.md-grid-board) tbody tr:hover > td {
+    background-color: var(--component-table-row-hover-bg);
+}
+
+#write table.md-table th:focus-within,
+#write table.md-table td:focus-within,
+#write table.md-table th.md-focus,
+#write table.md-table td.md-focus {
+    background-color: var(--component-table-row-hover-bg);
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+
+/* Only break long unbroken tokens such as URLs or inline code inside table cells */
+#write table:not(.md-grid-board) code,
+#write table:not(.md-grid-board) a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#write table:not(.md-grid-board)::-webkit-scrollbar {
+    height: 10px;
+}
+
+#write table:not(.md-grid-board)::-webkit-scrollbar-thumb {
+    border-width: 2px;
+}
+
+/* Typora's insert/resize grid must never inherit document-table geometry */
+#write table.md-grid-board,
+.md-grid-board-wrap table {
+    display: table;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+    border: 0;
+    border-collapse: separate;
+    border-radius: 0;
+    background: transparent;
+    table-layout: fixed !important;
+}
+
+#write table.md-grid-board th,
+#write table.md-grid-board td,
+.md-grid-board-wrap table th,
+.md-grid-board-wrap table td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.ty-table-edit,
+.md-table-resize-popover,
+.md-grid-board-wrap,
+.md-tooltip-remove {
+    color-scheme: var(--theme-color-scheme);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-elevated);
+    font-family: var(--font-ui);
+}
+
+.ty-table-edit {
+    border-top: 1px solid var(--color-border);
+}
+
+.ty-table-edit button,
+.md-table-resize-popover button,
+#md-resize-grid {
+    color: var(--color-text);
+    background: transparent;
+    border-color: transparent;
+    border-radius: 4px;
+}
+
+.ty-table-edit button:hover,
+.ty-table-edit button.active,
+.md-table-resize-popover button:hover,
+#md-resize-grid:hover {
+    color: var(--color-accent-interactive);
+    background: var(--color-accent-soft);
+    border-color: var(--color-border);
+}
+
+#md-grid-width,
+#md-grid-height {
+    color: var(--color-text);
+    background: var(--color-bg);
+    border-color: var(--color-border);
+    text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+    #write table:not(.md-grid-board) {
+        min-width: 100%;
+        font-size: 0.88rem;
+    }
+
+    #write table:not(.md-grid-board) th,
+    #write table:not(.md-grid-board) td {
+        padding: 7px 9px;
+    }
+
+    #write code {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}

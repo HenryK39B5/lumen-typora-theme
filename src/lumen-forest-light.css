@@ -24,7 +24,7 @@
     --print-inline-code-bg: #eaf5ef;
     --print-inline-code-text: #1d6144;
 
-    --font-reading: "Times New Roman", "Georgia", "KaiTi", "SimKai", "STKaiti", "Microsoft YaHei", serif;
+    --font-reading: "Georgia", "Newsreader", "Source Serif 4", "Noto Serif SC", "Songti SC", "SimSun", "Microsoft YaHei", serif;
     --font-ui: "Segoe UI", "Microsoft YaHei", sans-serif;
     --font-code: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, monospace;
 

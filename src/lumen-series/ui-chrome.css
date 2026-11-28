@@ -1,0 +1,361 @@
+/**
+ * Typora UI Chrome: sidebar, outline, titlebar, search, quick open, menus, and Preferences.
+ */
+
+/* --- Titlebar --- */
+#top-titlebar,
+#top-titlebar * {
+    color: var(--color-text);
+}
+
+/* --- Sidebar --- */
+#typora-sidebar {
+    background-color: var(--component-sidebar-bg);
+    border-right: 1px solid var(--color-border);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    padding-top: 8px;
+    color: var(--color-text);
+}
+
+#typora-sidebar .file-node-content,
+#typora-sidebar .file-node-title,
+#typora-sidebar .file-node-icon,
+#typora-sidebar .file-list-item,
+#typora-sidebar .file-list-item-file-name,
+#typora-sidebar .file-list-item-path,
+#typora-sidebar .file-list-item-time {
+    color: var(--color-text);
+}
+
+.file-tree-node > .file-node-background,
+.file-tree-node.active > .file-node-background {
+    background: transparent;
+}
+
+#typora-sidebar .file-list-item {
+    border-bottom: none;
+}
+
+#typora-sidebar .file-list-item.active {
+    background: var(--color-accent-soft);
+    color: var(--component-sidebar-active-text);
+}
+
+.file-node-content {
+    margin: 2px 8px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    cursor: pointer;
+}
+
+.file-node-content:hover {
+    background-color: var(--color-surface-muted);
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-title {
+    color: var(--color-accent-interactive);
+}
+
+.file-tree-node.active > .file-node-content {
+    position: relative;
+    background-color: var(--color-accent-soft);
+    color: var(--component-sidebar-active-text);
+    font-weight: 600;
+}
+
+.file-tree-node.active > .file-node-content .file-node-title,
+.file-tree-node.active > .file-node-content .file-node-icon {
+    color: var(--component-sidebar-active-text);
+}
+
+.file-tree-node.active > .file-node-content::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 14px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+}
+
+.file-node-icon {
+    margin-right: 6px;
+    opacity: 0.72;
+}
+
+/* Sidebar tabs */
+.info-panel-tab-wrapper {
+    background-color: var(--component-sidebar-bg);
+    border-top: 1px solid var(--color-border);
+}
+
+.info-panel-tab-title {
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    padding: 9px 10px;
+}
+
+.info-panel-tab-title.active {
+    color: var(--color-accent-strong);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-accent);
+}
+
+/* Outline shares the UI font with the sidebar for visual consistency */
+#outline-content {
+    padding: 8px 0;
+    font-family: var(--font-ui);
+}
+
+.outline-item {
+    margin: 0;
+    padding: 5px 12px;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    color: var(--color-text-muted);
+}
+
+.outline-h1 { padding-left: 12px; font-weight: 600; font-size: 0.9rem; color: var(--color-text); }
+.outline-h2 { padding-left: 22px; font-size: 0.86rem; }
+.outline-h3 { padding-left: 32px; font-size: 0.84rem; }
+.outline-h4 { padding-left: 42px; font-size: 0.82rem; }
+.outline-h5 { padding-left: 52px; font-size: 0.8rem; }
+.outline-h6 { padding-left: 62px; font-size: 0.8rem; }
+
+.outline-item:hover {
+    background-color: var(--color-surface-muted);
+    color: var(--color-accent-interactive);
+}
+
+.outline-item.outline-item-active {
+    background-color: transparent;
+    color: var(--color-accent-strong);
+    font-weight: 600;
+    border-left: 2px solid var(--color-accent);
+}
+
+.outline-item strong,
+.outline-item b {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.outline-label {
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* --- Typora Controllers & Overlays --- */
+#typora-quick-open,
+#md-searchpanel,
+.context-menu,
+#spell-check-panel,
+#footer-word-count-info,
+.dropdown-menu,
+.popover,
+.modal-content {
+    color-scheme: var(--theme-color-scheme);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    font-family: var(--font-ui);
+}
+
+#typora-quick-open input,
+#md-searchpanel input,
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    color: var(--color-text);
+    background: var(--color-bg);
+    border-color: var(--color-border);
+}
+
+.typora-quick-open-item,
+.context-menu > li > a,
+.dropdown-menu > li > a {
+    color: var(--color-text);
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover,
+.context-menu > li.active > a,
+.context-menu > li > a:hover,
+.dropdown-menu > li.active > a,
+.dropdown-menu > li > a:hover {
+    color: var(--color-accent-interactive);
+    background: var(--color-accent-soft);
+}
+
+.context-menu.dropdown-menu .divider,
+.dropdown-menu .divider {
+    border-color: var(--color-border);
+}
+
+/* --- Typora Preferences Window (Theme-Consistent Light & Dark) --- */
+body.ty-preferences,
+.ty-preferences {
+    color-scheme: var(--theme-color-scheme);
+    color: var(--color-text);
+    background: var(--color-bg);
+    font-family: var(--font-ui);
+}
+
+.ty-preferences .window-header,
+.ty-preferences .megamenu-menu-header,
+.ty-preferences .megamenu-menu,
+.ty-preferences .megamenu-content,
+.ty-preferences #megamenu-content,
+.ty-preferences .megamenu-menu-panel,
+.ty-preferences .panel-content,
+.ty-preferences .pane,
+.ty-preferences .dropdown-menu,
+.ty-preferences .modal-content,
+.ty-preferences .popover {
+    color: var(--color-text);
+    background: var(--color-bg);
+    background-image: none;
+}
+
+.ty-preferences .window-header,
+.ty-preferences .megamenu-menu-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
+}
+
+.ty-preferences .window-title,
+.ty-preferences #megamenu-menu-header-title,
+.ty-preferences #megamenu-back-btn,
+.ty-preferences .megamenu-menu-header-title-back,
+.ty-preferences .megamenu-menu-header-title-menu,
+.ty-preferences .input-group-header,
+.ty-preferences .input-group-header-title,
+.ty-preferences .window-header h2,
+.ty-preferences h1,
+.ty-preferences h2,
+.ty-preferences h3,
+.ty-preferences h4,
+.ty-preferences h5,
+.ty-preferences h6 {
+    color: var(--color-heading);
+    border: 0;
+    background: none;
+    font-family: var(--font-ui);
+    letter-spacing: 0;
+}
+
+.ty-preferences h1::before, .ty-preferences h1::after,
+.ty-preferences h2::before, .ty-preferences h2::after,
+.ty-preferences h3::before, .ty-preferences h3::after,
+.ty-preferences h4::before, .ty-preferences h4::after,
+.ty-preferences h5::before, .ty-preferences h5::after,
+.ty-preferences h6::before, .ty-preferences h6::after {
+    display: none !important;
+    content: none !important;
+}
+
+.ty-preferences .nav-group-item,
+.ty-preferences .megamenu-menu-list a,
+.ty-preferences .control-label,
+.ty-preferences label,
+.ty-preferences .preference-item {
+    color: var(--color-text);
+}
+
+.ty-preferences .nav-group-item:hover,
+.ty-preferences .megamenu-menu-list a:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-accent-interactive);
+}
+
+.ty-preferences .nav-group-item.active,
+.ty-preferences .megamenu-menu-list a.active {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.ty-preferences .input-group-header-hint,
+.ty-preferences .panel-content-hint,
+.ty-preferences .inline-hint,
+.ty-preferences .label-hint,
+.ty-preferences .preference-item-hint,
+.ty-preferences .text-muted,
+.ty-preferences .help-block {
+    color: var(--color-text-muted);
+}
+
+.ty-preferences input:not([type="checkbox"]):not([type="radio"]),
+.ty-preferences select,
+.ty-preferences textarea,
+.ty-preferences button,
+.ty-preferences .btn,
+.ty-preferences .btn-default {
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+}
+
+.ty-preferences button:hover,
+.ty-preferences .btn:hover,
+.ty-preferences .btn-default:hover {
+    background: var(--color-surface-muted);
+    border-color: var(--color-accent);
+}
+
+.ty-preferences input:focus,
+.ty-preferences select:focus,
+.ty-preferences textarea:focus {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 2px var(--color-accent-soft);
+    outline: none;
+}
+
+.ty-preferences a {
+    color: var(--color-accent-interactive);
+}
+
+.ty-preferences .dropdown-menu > li > a {
+    color: var(--color-text);
+}
+
+.ty-preferences .dropdown-menu > li.active > a,
+.ty-preferences .dropdown-menu > li > a:hover {
+    color: var(--color-accent-interactive);
+    background: var(--color-accent-soft);
+}
+
+/* --- Keyboard Focus Visibility --- */
+#write a:focus-visible,
+#write .md-toc-inner:focus-visible,
+#write .md-task-list-item input[type="checkbox"]:focus-visible,
+#typora-sidebar .file-node-content:focus-visible,
+#typora-sidebar .file-list-item:focus-visible,
+.outline-item:focus-visible,
+.info-panel-tab-title:focus-visible,
+.ty-table-edit button:focus-visible,
+.md-table-resize-popover button:focus-visible,
+#md-resize-grid:focus-visible,
+.typora-quick-open-item:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+#typora-quick-open input:focus,
+#md-searchpanel input:focus,
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus,
+#md-grid-width:focus,
+#md-grid-height:focus {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
